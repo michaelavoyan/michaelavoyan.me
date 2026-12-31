@@ -54,6 +54,11 @@ describe('App', () => {
     }
   });
 
+  it('shows the "Email me" call to action only once', () => {
+    render(<App />);
+    expect(screen.getAllByRole('link', {name: 'Email me'})).toHaveLength(1);
+  });
+
   it('keeps a single h1 and makes every nav target present', () => {
     render(<App />);
 

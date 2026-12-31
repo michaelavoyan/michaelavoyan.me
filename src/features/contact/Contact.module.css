@@ -6,10 +6,14 @@
 
 .contact h2 {
   margin-bottom: var(--space-4);
-  font-size: clamp(2.7rem, 5.6vw, 4.5rem);
-  font-weight: 740;
-  line-height: 0.98;
-  letter-spacing: -0.032em;
+  font-size: clamp(2.9rem, 6.4vw, 5.2rem);
+  font-weight: 780;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.dot {
+  color: var(--color-accent);
 }
 
 .contact p {

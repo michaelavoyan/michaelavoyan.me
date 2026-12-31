@@ -26,13 +26,14 @@ export const EXPERTISE: readonly ExpertiseArea[] = [
   },
   {
     id: 'exp-mobile',
-    title: 'Mobile and cross-platform architecture',
+    title: 'Mobile, frontend and cross-platform architecture',
     summary:
       'Native and shared codebases that stay maintainable after the first release: Kotlin Multiplatform, React Native, Android, iOS, and SDKs other teams can integrate without help.',
     bullets: [
       'Kotlin Multiplatform and shared domain layers',
       'Native Android and iOS architecture',
       'React Native apps and SDKs',
+      'React frontend architecture and web SDKs',
       'SDK and API design for external consumers',
       'Performance, offline, streaming and DRM',
       'Legacy modernization and crash reduction',

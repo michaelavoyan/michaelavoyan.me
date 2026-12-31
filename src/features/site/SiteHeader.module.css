@@ -79,3 +79,18 @@
     display: none;
   }
 }
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-navy) 0 64%,
+    var(--color-mist) 64% 86%,
+    var(--color-accent) 86% 100%
+  );
+}

@@ -4,7 +4,7 @@ import {NAV_ITEMS} from '../../shared/site';
 import {SiteHeader} from './SiteHeader';
 
 describe('SiteHeader', () => {
-  it('shows the wordmark, section nav and email action', () => {
+  it('shows the wordmark, section nav and a Contact anchor (no mailto CTA)', () => {
     render(<SiteHeader />);
 
     expect(screen.getByRole('banner')).toBeInTheDocument();
@@ -12,10 +12,11 @@ describe('SiteHeader', () => {
       'href',
       '#top',
     );
-    expect(screen.getByRole('link', {name: 'Email me'})).toHaveAttribute(
-      'href',
-      'mailto:michael.avoyan@gmail.com',
-    );
+    expect(screen.getByRole('link', {name: 'Contact'})).toHaveAttribute('href', '#contact');
+    const mailtoLinks = screen
+      .getAllByRole('link')
+      .filter((link) => (link.getAttribute('href') ?? '').startsWith('mailto:'));
+    expect(mailtoLinks).toHaveLength(0);
   });
 
   it('links every nav item to its section anchor', () => {
