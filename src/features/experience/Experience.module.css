@@ -62,13 +62,6 @@
   line-height: 1.62;
 }
 
-.stack {
-  margin-top: var(--space-3);
-  color: var(--color-muted);
-  font-size: 0.86rem;
-  line-height: 1.45;
-}
-
 .sub {
   margin: 36px 0 0;
   padding-top: var(--space-7);
