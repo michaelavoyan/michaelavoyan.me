@@ -10,7 +10,7 @@ describe('Hero', () => {
     const heading = screen.getByRole('heading', {level: 1, name: 'Michael Avoyan'});
     expect(heading).toBeInTheDocument();
     expect(screen.getByText('Hands-On Engineering Manager')).toBeInTheDocument();
-    expect(screen.getByText('Mobile, Frontend, AI-assisted Engineering')).toBeInTheDocument();
+    expect(screen.getByText('AI-assisted Engineering')).toBeInTheDocument();
     expect(
       screen.getByText('I lead engineering teams and still build the hard parts.'),
     ).toBeInTheDocument();
