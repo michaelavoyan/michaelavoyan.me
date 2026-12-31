@@ -30,6 +30,9 @@ describe('Experience', () => {
         'TypeScript, React, Node.js, Cloudflare Workers, SQLite/OPFS, multi-agent workflows',
       ),
     ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Engineering management, AI adoption, delivery and release'),
+    ).not.toBeInTheDocument();
   });
 
   it('links each employer that has a url and keeps plain names otherwise', () => {
