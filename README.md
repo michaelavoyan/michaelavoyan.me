@@ -115,7 +115,8 @@ publishes the notes and `.github/workflows/deploy.yml` deploys when `CLOUDFLARE_
 check every 6 hours (see [`docs/SECRETS.md`](./docs/SECRETS.md)). Security headers (CSP, HSTS,
 nosniff, frame denial, referrer and permissions policy) come from `public/_headers`, applied by
 Cloudflare Pages to every response; the CSP allows the Cloudflare Web Analytics beacon the zone
-injects automatically.
+injects automatically. The same file sets `/files/*` to `Cache-Control: public, max-age=0,
+must-revalidate`, so a replaced CV is picked up on the next request instead of staying cached.
 
 DNS in the `michaelavoyan.me` Cloudflare zone: both hosts are proxied through Cloudflare (the
 apex CNAME is flattened to Cloudflare A/AAAA records). The Pages project serves the apex
