@@ -22,7 +22,7 @@ export function Hero() {
               <span className={styles.roleSep} aria-hidden="true">
                 ·
               </span>
-              <span className={styles.roleSpec}>Mobile, Frontend, AI-assisted Engineering</span>
+              <span className={styles.roleSpec}>AI-assisted Engineering</span>
             </p>
             <p className={styles.deck}>I lead engineering teams and still build the hard parts.</p>
           </div>
