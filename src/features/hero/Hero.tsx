@@ -29,8 +29,8 @@ export function Hero() {
 
           <div className={styles.body}>
             <p className={styles.text}>
-              20 years in software and 10 leading multidisciplinary teams across mobile, frontend
-              and backend. Today I am founder and AI architect of{' '}
+              20 years of engineering and 10 years of leadership across mobile, frontend and
+              backend. Today I am founder and AI architect of{' '}
               <ExternalLink href={SITE.links.jobjade}>JobJade</ExternalLink>, a local-first AI
               job-search product.
             </p>
