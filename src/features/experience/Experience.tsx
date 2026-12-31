@@ -56,7 +56,7 @@ export function Experience() {
         <SectionIntro
           id="experience-title"
           title="Experience"
-          lead="Nineteen years across mobile, platform and backend, from feature phones to AI agents."
+          lead="Twenty years across mobile, frontend and backend, from feature phones to AI agents."
         >
           <ExternalLink className={styles.introLink} href={SITE.resume} newTab>
             Full CV (PDF)

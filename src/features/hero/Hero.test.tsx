@@ -9,7 +9,7 @@ describe('Hero', () => {
     const heading = screen.getByRole('heading', {level: 1, name: 'Michael Avoyan'});
     expect(heading).toBeInTheDocument();
     expect(screen.getByText('Hands-On Engineering Manager')).toBeInTheDocument();
-    expect(screen.getByText('Mobile, Platform, AI-assisted Engineering')).toBeInTheDocument();
+    expect(screen.getByText('Mobile, Frontend, AI-assisted Engineering')).toBeInTheDocument();
     expect(
       screen.getByText('I lead engineering teams and still build the hard parts.'),
     ).toBeInTheDocument();
@@ -49,11 +49,13 @@ describe('Hero', () => {
   it('lists the at-a-glance stats', () => {
     render(<Hero />);
     const stats = screen.getByRole('list', {name: 'At a glance'});
-    expect(within(stats).getByText('19+')).toBeInTheDocument();
-    expect(within(stats).getByText('years in software')).toBeInTheDocument();
-    expect(within(stats).getByText('9+')).toBeInTheDocument();
-    expect(within(stats).getByText('years leading teams')).toBeInTheDocument();
-    expect(within(stats).getByText('20')).toBeInTheDocument();
-    expect(within(stats).getByText('engineers in my largest team')).toBeInTheDocument();
+    const items = within(stats).getAllByRole('listitem');
+    expect(items).toHaveLength(3);
+    expect(items[0]).toHaveTextContent('20');
+    expect(items[0]).toHaveTextContent('years in software');
+    expect(items[1]).toHaveTextContent('10');
+    expect(items[1]).toHaveTextContent('years leading teams');
+    expect(items[2]).toHaveTextContent('20');
+    expect(items[2]).toHaveTextContent('engineers in my largest team');
   });
 });

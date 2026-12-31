@@ -22,14 +22,14 @@ export function Hero() {
               <span className={styles.roleSep} aria-hidden="true">
                 ·
               </span>
-              <span className={styles.roleSpec}>Mobile, Platform, AI-assisted Engineering</span>
+              <span className={styles.roleSpec}>Mobile, Frontend, AI-assisted Engineering</span>
             </p>
             <p className={styles.deck}>I lead engineering teams and still build the hard parts.</p>
           </div>
 
           <div className={styles.body}>
             <p className={styles.text}>
-              19+ years in software and 9+ leading multidisciplinary teams across mobile, frontend
+              20 years in software and 10 leading multidisciplinary teams across mobile, frontend
               and backend. Today I am founder and AI architect of{' '}
               <ExternalLink href={SITE.links.jobjade}>JobJade</ExternalLink>, a local-first AI
               job-search product.
