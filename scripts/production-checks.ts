@@ -123,30 +123,3 @@ export function cssAssetKind(path: string): CssAssetKind {
   if (/\.(png|jpe?g|webp|avif|gif|svg)$/i.test(clean)) return 'image';
   return 'other';
 }
-
-function matchesHeaderPattern(pattern: string, path: string): boolean {
-  if (pattern === path) return true;
-  if (pattern.endsWith('/*')) return path.startsWith(pattern.slice(0, -1));
-  return false;
-}
-
-/** Parse a Cloudflare Pages `_headers` file and merge the headers matching `path`. */
-export function headersForPath(text: string, path: string): Record<string, string> {
-  const merged: Record<string, string> = {};
-  let pattern: string | null = null;
-  for (const rawLine of text.split(/\r?\n/)) {
-    const line = rawLine.trimEnd();
-    if (line.trim() === '') {
-      pattern = null;
-      continue;
-    }
-    if (!/^\s/.test(line)) {
-      pattern = line.trim();
-      continue;
-    }
-    const colon = line.indexOf(':');
-    if (pattern === null || colon === -1 || !matchesHeaderPattern(pattern, path)) continue;
-    merged[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
-  }
-  return merged;
-}

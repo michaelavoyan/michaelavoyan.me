@@ -1,5 +1,6 @@
 import {render, screen} from '@testing-library/react';
 import {describe, expect, it} from 'vitest';
+import {SITE} from '../../shared/site';
 import {Contact} from './Contact';
 
 describe('Contact', () => {
@@ -14,7 +15,7 @@ describe('Contact', () => {
     );
     expect(screen.getByRole('link', {name: 'Download CV (PDF)'})).toHaveAttribute(
       'href',
-      '/files/michael-avoyan-resume.pdf',
+      SITE.resume,
     );
   });
 });

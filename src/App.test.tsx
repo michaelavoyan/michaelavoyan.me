@@ -1,6 +1,7 @@
 import {render, screen} from '@testing-library/react';
 import {describe, expect, it} from 'vitest';
 import {App} from './App';
+import {SITE} from './shared/site';
 
 describe('App', () => {
   it('renders the skip link, header, main sections and footer', () => {
@@ -45,7 +46,7 @@ describe('App', () => {
 
     const pdfLinks = screen
       .getAllByRole('link')
-      .filter((link) => link.getAttribute('href') === '/files/michael-avoyan-resume.pdf');
+      .filter((link) => link.getAttribute('href') === SITE.resume);
 
     expect(pdfLinks).toHaveLength(4);
     for (const link of pdfLinks) {

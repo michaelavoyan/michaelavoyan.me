@@ -149,9 +149,7 @@ await check('resume', async () => {
   const pdf = await get('/files/michael-avoyan-resume.pdf');
   expect(pdf.status === 200, `pdf status ${String(pdf.status)}`);
   expect((pdf.headers.get('content-type') ?? '').startsWith('application/pdf'), 'pdf type');
-  const cache = pdf.headers.get('cache-control') ?? '';
-  expect(/max-age=0(?:[,\s]|$)/.test(cache), `cache-control ${cache || 'missing'}`);
-  return 'resume 200 application/pdf cache=max-age-0';
+  return 'resume 200 application/pdf';
 });
 
 await check('404 page', async () => {

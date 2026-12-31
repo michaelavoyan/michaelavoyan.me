@@ -98,9 +98,10 @@ scripts/                   dev-only tooling: qa, prerender, og render, asset gen
   fact on the site in the same PR — hero stats, role line and intro, section leads/intros,
   `index.html` metadata, page title, OG alt and JSON-LD, `scripts/og.html` + regenerated
   `og-image.jpg`, experience roles (dates, titles, team sizes, products, stack), expertise areas
-  and toolkit, work project copy, about prose and facts, contact copy, and the tests that pin
-  them. Historical release notes (`docs/releases/vX.Y.Z.md`) describe past tag trees and are not
-  rewritten. Run `npm run verify`, `npm run qa`, and `npm run og` when metrics or the role line
+  and toolkit, work project copy, about prose and facts, contact copy, `CV_VERSION` in
+  `src/shared/site.ts` (first 8 hex chars of the PDF sha256, enforced by `tests/cv-sync.test.ts`
+  so the resume URL bypasses browser cache), and the tests that pin them. Historical release
+  notes (`docs/releases/vX.Y.Z.md`) describe past tag trees and are not rewritten. Run `npm run verify`, `npm run qa`, and `npm run og` when metrics or the role line
   change.
 - Canonical/OG/JSON-LD, `robots.txt`, `sitemap.xml` and the OG template use `https://michaelavoyan.me/`;
   the self-contained `404.html` links home to `/`.

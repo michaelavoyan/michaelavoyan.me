@@ -115,8 +115,9 @@ publishes the notes and `.github/workflows/deploy.yml` deploys when `CLOUDFLARE_
 check every 6 hours (see [`docs/SECRETS.md`](./docs/SECRETS.md)). Security headers (CSP, HSTS,
 nosniff, frame denial, referrer and permissions policy) come from `public/_headers`, applied by
 Cloudflare Pages to every response; the CSP allows the Cloudflare Web Analytics beacon the zone
-injects automatically. The same file sets `/files/*` to `Cache-Control: public, max-age=0,
-must-revalidate`, so a replaced CV is picked up on the next request instead of staying cached.
+injects automatically. The resume link is versioned with the first 8 hex chars of the PDF's
+sha256 (`CV_VERSION` in `src/shared/site.ts`), so replacing the CV changes the URL and bypasses
+the default 4-hour Pages browser cache; `tests/cv-sync.test.ts` enforces the match.
 
 DNS in the `michaelavoyan.me` Cloudflare zone: both hosts are proxied through Cloudflare (the
 apex CNAME is flattened to Cloudflare A/AAAA records). The Pages project serves the apex

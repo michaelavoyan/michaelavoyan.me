@@ -6,5 +6,3 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/files/*
-  Cache-Control: public, max-age=0, must-revalidate
