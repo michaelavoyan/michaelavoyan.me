@@ -52,9 +52,9 @@ describe('Hero', () => {
     const items = within(stats).getAllByRole('listitem');
     expect(items).toHaveLength(3);
     expect(items[0]).toHaveTextContent('20');
-    expect(items[0]).toHaveTextContent('years in software');
+    expect(items[0]).toHaveTextContent('years of engineering');
     expect(items[1]).toHaveTextContent('10');
-    expect(items[1]).toHaveTextContent('years leading teams');
+    expect(items[1]).toHaveTextContent('years of leadership');
     expect(items[2]).toHaveTextContent('20');
     expect(items[2]).toHaveTextContent('engineers in my largest team');
   });

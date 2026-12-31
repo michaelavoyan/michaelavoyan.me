@@ -8,7 +8,9 @@ describe('About', () => {
     render(<About />);
 
     expect(screen.getByRole('heading', {level: 2, name: 'About'})).toBeInTheDocument();
-    expect(screen.getByText(/I combine team leadership/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/I combine technical expertise, strategic thinking and people leadership/),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Clean Architecture, SOLID and TDD/)).toBeInTheDocument();
   });
 

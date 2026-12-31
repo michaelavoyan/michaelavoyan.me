@@ -18,11 +18,12 @@ export function About() {
         <div className={layout.body}>
           <div className={styles.prose}>
             <p>
-              <strong>Hands-on engineering management.</strong> I combine team leadership with
-              hands-on technical work: 20 years in software and 10 leading multidisciplinary teams
-              across mobile, frontend and backend. Today I run JobJade, the local-first AI
-              job-search product I founded; before that I led teams of 20 engineers at Cardo Systems
-              and client-side engineering at Velocity Career Labs.
+              <strong>Hands-on engineering leadership.</strong> I combine technical expertise,
+              strategic thinking and people leadership to drive business growth through AI and
+              engineering excellence — 20 years of engineering and 10 years of leadership across
+              mobile, frontend and backend. Today I run JobJade, the local-first AI job-search
+              product I founded; before that I led teams of 20 engineers at Cardo Systems and
+              client-side engineering at Velocity Career Labs.
             </p>
             <p>
               <strong>AI-driven engineering.</strong> The interesting question is no longer whether

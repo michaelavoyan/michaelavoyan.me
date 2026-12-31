@@ -4,7 +4,7 @@ export interface HeroStat {
 }
 
 export const HERO_STATS: readonly HeroStat[] = [
-  {value: '20', label: 'years in software'},
-  {value: '10', label: 'years leading teams'},
+  {value: '20', label: 'years of engineering'},
+  {value: '10', label: 'years of leadership'},
   {value: '20', label: 'engineers in my largest team'},
 ];
