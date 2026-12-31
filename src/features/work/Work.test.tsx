@@ -45,11 +45,11 @@ describe('Work', () => {
       'href',
       'https://github.com/velocitycareerlabs/WalletIOS',
     );
-    expect(screen.getByRole('link', {name: 'React Native SDK'})).toHaveAttribute(
+    expect(screen.getByRole('link', {name: 'React.js'})).toHaveAttribute(
       'href',
       'https://github.com/velocitycareerlabs/vcl-react-native',
     );
-    expect(screen.getByRole('link', {name: 'Node.js SDK'})).toHaveAttribute(
+    expect(screen.getByRole('link', {name: 'Node.js'})).toHaveAttribute(
       'href',
       'https://github.com/LFDT-Verii/core/tree/main/packages/vnf-wallet-sdk-nodejs',
     );
@@ -99,12 +99,12 @@ describe('Work', () => {
     );
   });
 
-  it('lists selected work in order: JobJade, VCL Wallet SDKs, Pelephone Applications, AppSpot', () => {
+  it('lists selected work in order: JobJade, VCL Infrastructure, Pelephone Applications, AppSpot', () => {
     render(<Work />);
     const titles = screen
       .getAllByRole('heading', {level: 3})
       .map((heading) => heading.textContent.trim());
-    expect(titles).toEqual(['JobJade', 'VCL Wallet SDKs', 'Pelephone Applications', 'AppSpot']);
+    expect(titles).toEqual(['JobJade', 'VCL Infrastructure', 'Pelephone Applications', 'AppSpot']);
     expect(screen.queryByText('ImageLoader')).not.toBeInTheDocument();
   });
 });
