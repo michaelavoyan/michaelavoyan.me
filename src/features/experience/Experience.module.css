@@ -32,10 +32,10 @@
 
 .title {
   margin-bottom: var(--space-3);
-  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
-  font-weight: 680;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
 }
 
 .company {

@@ -7,7 +7,10 @@ export function Contact() {
   return (
     <section className={styles.contact} id="contact" aria-labelledby="contact-title">
       <div className={layout.wrap}>
-        <h2 id="contact-title">Let&rsquo;s talk.</h2>
+        <h2 id="contact-title">
+          Let&rsquo;s talk
+          <span className={styles.dot}>.</span>
+        </h2>
         <p>
           I am open to hands-on engineering management and platform leadership roles. Email is the
           fastest way to reach me.

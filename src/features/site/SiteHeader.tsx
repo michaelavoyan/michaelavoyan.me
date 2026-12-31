@@ -1,6 +1,6 @@
 import {ButtonLink} from '../../components/ButtonLink';
 import {cx} from '../../components/cx';
-import {NAV_ITEMS, SITE} from '../../shared/site';
+import {NAV_ITEMS} from '../../shared/site';
 import layout from '../../styles/layout.module.css';
 import styles from './SiteHeader.module.css';
 
@@ -21,8 +21,8 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <ButtonLink href={`mailto:${SITE.email}`} size="sm">
-          Email me
+        <ButtonLink href="#contact" size="sm">
+          Contact
         </ButtonLink>
       </div>
     </header>

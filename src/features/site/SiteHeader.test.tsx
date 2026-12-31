@@ -12,10 +12,7 @@ describe('SiteHeader', () => {
       'href',
       '#top',
     );
-    expect(screen.getByRole('link', {name: 'Email me'})).toHaveAttribute(
-      'href',
-      'mailto:michael.avoyan@gmail.com',
-    );
+    expect(screen.getByRole('link', {name: 'Contact'})).toHaveAttribute('href', '#contact');
   });
 
   it('links every nav item to its section anchor', () => {

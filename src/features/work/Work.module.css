@@ -1,6 +1,25 @@
 .work {
+  position: relative;
+  overflow: hidden;
   background: var(--color-navy-deep);
   color: var(--color-surface);
+}
+
+.work::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  bottom: -70px;
+  width: min(48vw, 480px);
+  aspect-ratio: 1 / 1.04;
+  background: url('/assets/logo-white.png') no-repeat center / contain;
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+.work > :first-child {
+  position: relative;
+  z-index: 1;
 }
 
 .project {
@@ -24,10 +43,10 @@
 
 .project h3 {
   color: var(--color-surface);
-  font-size: clamp(1.5rem, 2.3vw, 1.9rem);
-  font-weight: 690;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 720;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 .project h3 a {
@@ -43,9 +62,15 @@
 }
 
 .meta {
-  color: var(--color-mist);
-  font-size: 0.83rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-dark-muted);
+  font-size: 0.78rem;
   font-weight: 500;
+  line-height: 1.3;
 }
 
 .summary {
@@ -68,8 +93,8 @@
 }
 
 .projectCompact h3 {
-  font-size: 1.2rem;
-  font-weight: 650;
+  font-size: 1.25rem;
+  font-weight: 680;
 }
 
 .projectCompact .summary {
