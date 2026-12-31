@@ -39,8 +39,37 @@ export const PROJECTS: readonly Project[] = [
     stack: 'Kotlin Multiplatform, Android, iOS, React Native',
     links: [
       {
-        label: 'View on GitHub',
+        label: 'Kotlin Multiplatform SDK',
         href: 'https://github.com/velocitycareerlabs/WalletSdkKmp',
+      },
+      {
+        label: 'Android SDK',
+        href: 'https://github.com/velocitycareerlabs/WalletAndroid',
+      },
+      {
+        label: 'iOS SDK',
+        href: 'https://github.com/velocitycareerlabs/WalletIOS',
+      },
+      {
+        label: 'React Native SDK',
+        href: 'https://github.com/velocitycareerlabs/vcl-react-native',
+      },
+      {
+        label: 'Node.js SDK',
+        href: 'https://github.com/LFDT-Verii/core/tree/main/packages/vnf-wallet-sdk-nodejs',
+      },
+      {
+        label: 'Velocity Career Wallet iOS',
+        href: 'https://apps.apple.com/us/app/velocity-career-wallet/id1587589679',
+      },
+      {
+        label: 'Velocity Career Wallet Android',
+        href: 'https://play.google.com/store/apps/details?id=io.velocitycareerlabs.holderapp',
+      },
+      {label: 'VerifyMyCreds.com', href: 'http://verifymycreds.com'},
+      {
+        label: 'Velocity Network Registrar',
+        href: 'https://registrarapp.velocitynetwork.foundation/',
       },
     ],
   },
@@ -54,12 +83,32 @@ export const PROJECTS: readonly Project[] = [
     stack: 'Android, iOS, audio streaming',
     links: [
       {
-        label: 'Musix on Google Play',
+        label: 'Musix Android',
         href: 'https://play.google.com/store/apps/details?id=il.co.pelephone.musix.UI&hl=en',
       },
       {
-        label: 'Musix on App Store',
+        label: 'Musix iOS',
         href: 'https://itunes.apple.com/il/app/musix/id353765128?mt=8',
+      },
+      {
+        label: 'My Pelephone Android',
+        href: 'https://play.google.com/store/apps/details?id=com.pelephone_mobile&hl=en',
+      },
+      {
+        label: 'My Pelephone iOS',
+        href: 'https://itunes.apple.com/il/app/pl-pwn-sly/id465620580?mt=8',
+      },
+      {
+        label: 'Fun Dial Android',
+        href: 'https://play.google.com/store/apps/details?id=com.ewavemobile.songwaiting&hl=en',
+      },
+      {
+        label: 'Fun Dial iOS',
+        href: 'https://itunes.apple.com/il/app/%D7%A9%D7%99%D7%A8-%D7%91%D7%94%D7%9E%D7%AA%D7%A0%D7%94/id625979114?mt=8',
+      },
+      {
+        label: 'Pelephone Launcher Android',
+        href: 'https://play.google.com/store/apps/details?id=com.pelephone.launcher&hl=en',
       },
     ],
   },
