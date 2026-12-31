@@ -26,7 +26,6 @@ function FeaturedRole({role}: {role: Role}) {
         {role.title} · <Company role={role} />
       </h3>
       <p className={styles.bodyText}>{role.body}</p>
-      {role.stack !== undefined && <p className={styles.stack}>{role.stack}</p>}
     </article>
   );
 }

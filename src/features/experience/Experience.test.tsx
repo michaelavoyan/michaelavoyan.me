@@ -20,6 +20,18 @@ describe('Experience', () => {
     expect(screen.getByRole('heading', {level: 3, name: 'Earlier roles'})).toBeInTheDocument();
   });
 
+  it('does not render stack lines under the roles', () => {
+    render(<Experience />);
+    expect(
+      screen.queryByText('Kotlin Multiplatform, Android, iOS, React Native, Node.js'),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        'TypeScript, React, Node.js, Cloudflare Workers, SQLite/OPFS, multi-agent workflows',
+      ),
+    ).not.toBeInTheDocument();
+  });
+
   it('links each employer that has a url and keeps plain names otherwise', () => {
     render(<Experience />);
 
