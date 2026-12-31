@@ -1,0 +1,56 @@
+import {render, screen, within} from '@testing-library/react';
+import {describe, expect, it} from 'vitest';
+import {Experience} from './Experience';
+import {EARLIER_ROLES, FEATURED_ROLES} from './roles';
+
+describe('Experience', () => {
+  it('renders every featured and earlier role as an article', () => {
+    render(<Experience />);
+
+    expect(screen.getByRole('heading', {level: 2, name: 'Experience'})).toBeInTheDocument();
+    expect(screen.getAllByRole('article')).toHaveLength(
+      FEATURED_ROLES.length + EARLIER_ROLES.length,
+    );
+    expect(screen.getByRole('heading', {level: 3, name: 'Earlier roles'})).toBeInTheDocument();
+  });
+
+  it('links each employer that has a url and keeps plain names otherwise', () => {
+    render(<Experience />);
+
+    expect(screen.getByRole('link', {name: 'JobJade'})).toHaveAttribute(
+      'href',
+      'https://jobjade.com',
+    );
+    expect(screen.getByRole('link', {name: 'Cardo Systems'})).toHaveAttribute(
+      'href',
+      'https://www.cardosystems.com',
+    );
+    expect(screen.getByRole('link', {name: 'Velocity Career Labs'})).toHaveAttribute(
+      'href',
+      'https://velocitycareerlabs.com',
+    );
+    expect(screen.getByRole('link', {name: 'REDspace'})).toHaveAttribute(
+      'href',
+      'https://www.redspace.com',
+    );
+    expect(screen.getByRole('link', {name: 'Pelephone'})).toHaveAttribute(
+      'href',
+      'https://www.pelephone.co.il',
+    );
+
+    const artimedia = screen.getByRole('heading', {
+      level: 4,
+      name: /Software Team Lead, Ad Infrastructure/,
+    });
+    expect(within(artimedia).getByText('Artimedia')).toBeInTheDocument();
+    expect(within(artimedia).queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('offers the full CV as a PDF', () => {
+    render(<Experience />);
+    const cv = screen.getByRole('link', {name: 'Full CV (PDF)'});
+    expect(cv).toHaveAttribute('href', '/files/michael-avoyan-resume.pdf');
+    expect(cv).toHaveAttribute('target', '_blank');
+    expect(cv).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+});

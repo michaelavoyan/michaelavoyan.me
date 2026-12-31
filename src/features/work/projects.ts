@@ -1,0 +1,56 @@
+import {SITE} from '../../shared/site';
+
+export interface ProjectLink {
+  readonly label: string;
+  readonly href: string;
+}
+
+export interface Project {
+  readonly id: string;
+  readonly title: string;
+  readonly meta: string;
+  readonly href: string;
+  readonly summary: string;
+  readonly stack?: string;
+  readonly links: readonly ProjectLink[];
+}
+
+export const PROJECTS: readonly Project[] = [
+  {
+    id: 'jobjade',
+    title: 'JobJade',
+    meta: 'Live product · 2026',
+    href: SITE.links.jobjade,
+    summary:
+      'An AI job-search sidekick: add your CV and it plans the search, finds companies worth watching, scores open roles with reasons, and learns from what you apply to or skip — privately, with no account and no server-side profile.',
+    stack: 'TypeScript, React, Node.js, Cloudflare Workers, AI pipeline',
+    links: [
+      {label: 'Visit jobjade.com', href: SITE.links.jobjade},
+      {label: 'Source on GitHub', href: SITE.links.jobjadeSource},
+    ],
+  },
+  {
+    id: 'vcl-wallet-sdks',
+    title: 'VCL Wallet SDKs',
+    meta: 'Open source',
+    href: 'https://github.com/velocitycareerlabs/WalletSdkKmp',
+    summary:
+      'The SDK layer behind a verifiable-credential wallet: a shared Kotlin Multiplatform core with native Android and iOS surfaces, plus React Native bindings for product teams that could not adopt native SDKs directly.',
+    stack: 'Kotlin Multiplatform, Android, iOS, React Native',
+    links: [
+      {
+        label: 'View on GitHub',
+        href: 'https://github.com/velocitycareerlabs/WalletSdkKmp',
+      },
+    ],
+  },
+  {
+    id: 'imageloader',
+    title: 'ImageLoader',
+    meta: 'Open source',
+    href: 'https://github.com/michaelavoyan/ImageLoader',
+    summary:
+      'An Android image-loading library built to be read as much as used: Clean Architecture layers, LRU memory cache, async loading and unit tests with Mockito and Robolectric.',
+    links: [{label: 'View on GitHub', href: 'https://github.com/michaelavoyan/ImageLoader'}],
+  },
+];

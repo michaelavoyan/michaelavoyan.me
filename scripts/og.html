@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        src: url('../public/assets/fonts/bricolage-grotesque-latin.woff2')
+          format('woff2-variations');
+        font-weight: 200 800;
+      }
+      @font-face {
+        font-family: 'Instrument Sans';
+        src: url('../public/assets/fonts/instrument-sans-latin.woff2') format('woff2-variations');
+        font-weight: 400 700;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f6f6f2;
+        color: #0f1e36;
+        font-family: 'Instrument Sans', sans-serif;
+        padding: 56px 64px 52px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: 'Bricolage Grotesque';
+        font-weight: 700;
+        font-size: 24px;
+        letter-spacing: -0.015em;
+      }
+      .brand img {
+        height: 38px;
+        width: auto;
+        display: block;
+      }
+      .url {
+        font-size: 20px;
+        font-weight: 500;
+        color: #5a6474;
+      }
+      .main {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        column-gap: 56px;
+        align-items: center;
+      }
+      h1 {
+        font-family: 'Bricolage Grotesque';
+        font-size: 96px;
+        font-weight: 740;
+        line-height: 0.94;
+        letter-spacing: -0.038em;
+      }
+      .deck {
+        margin-top: 22px;
+        font-family: 'Bricolage Grotesque';
+        font-size: 40px;
+        font-weight: 540;
+        line-height: 1.12;
+        letter-spacing: -0.018em;
+        color: #1d4379;
+      }
+      .portrait {
+        width: 320px;
+        height: 320px;
+        object-fit: cover;
+        border: 1px solid #c7cabe;
+        border-radius: 50%;
+        display: block;
+      }
+      .bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid #dfe1d8;
+        padding-top: 20px;
+        font-size: 22px;
+        color: #2c384b;
+      }
+      .bottom strong {
+        font-weight: 600;
+        color: #0f1e36;
+      }
+      .dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background: #d9491d;
+        margin-right: 8px;
+        vertical-align: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div class="brand"><img src="../public/assets/logo.png" alt="" />Michael Avoyan</div>
+      <div class="url">michaelavoyan.me</div>
+    </div>
+    <div class="main">
+      <div>
+        <h1>Michael<br />Avoyan</h1>
+        <p class="deck">I lead engineering teams and still build the hard parts.</p>
+      </div>
+      <img class="portrait" src="../public/assets/portrait-860.jpg" alt="" />
+    </div>
+    <div class="bottom">
+      <span><strong>Hands-On Engineering Manager</strong></span>
+      <span><span class="dot"></span>19+ years in software &nbsp;·&nbsp; 9+ leading teams</span>
+    </div>
+  </body>
+</html>
