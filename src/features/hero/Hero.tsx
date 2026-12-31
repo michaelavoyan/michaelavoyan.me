@@ -11,14 +11,12 @@ export function Hero() {
     <>
       <section className={styles.hero} id="top" aria-labelledby="hero-title">
         <div className={cx(layout.wrap, styles.grid)}>
+          <h1 className={styles.name} id="hero-title">
+            Michael Avoyan
+            <span className={styles.nameDot} aria-hidden="true" />
+          </h1>
+
           <div className={styles.lead}>
-            <h1 className={styles.name} id="hero-title">
-              <span className={styles.nameLine}>Michael</span>{' '}
-              <span className={styles.nameLine}>
-                Avoyan
-                <span className={styles.nameDot} aria-hidden="true" />
-              </span>
-            </h1>
             <p className={styles.role}>
               Hands-On Engineering Manager
               <span className={styles.roleSep} aria-hidden="true">
