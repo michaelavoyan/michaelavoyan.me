@@ -43,12 +43,12 @@ describe('Work', () => {
     );
   });
 
-  it('lists selected work in order: JobJade, AppSpot, VCL Wallet SDKs, Pelephone Applications', () => {
+  it('lists selected work in order: JobJade, VCL Wallet SDKs, Pelephone Applications, AppSpot', () => {
     render(<Work />);
     const titles = screen
       .getAllByRole('heading', {level: 3})
       .map((heading) => heading.textContent.trim());
-    expect(titles).toEqual(['JobJade', 'AppSpot', 'VCL Wallet SDKs', 'Pelephone Applications']);
+    expect(titles).toEqual(['JobJade', 'VCL Wallet SDKs', 'Pelephone Applications', 'AppSpot']);
     expect(screen.queryByText('ImageLoader')).not.toBeInTheDocument();
   });
 });
