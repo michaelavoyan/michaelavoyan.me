@@ -44,9 +44,6 @@ export const FEATURED_ROLES: readonly Role[] = [
     companyUrl: 'https://www.redspace.com',
     body: 'Led engineering for high-performance video playback SDKs for MTV, VH1, Comedy Central and Paramount — DRM, offline caching, adaptive streaming and analytics. Modernized legacy codebases with Clean Architecture and SOLID, cutting critical crashes; the SDKs power production apps with millions of active users.',
   },
-];
-
-export const EARLIER_ROLES: readonly Role[] = [
   {
     id: 'artimedia',
     period: 'May 2016 – Aug 2019',
@@ -54,6 +51,9 @@ export const EARLIER_ROLES: readonly Role[] = [
     company: 'Artimedia',
     body: 'Led a multidisciplinary team of 2 engineers building B2B video advertising infrastructure across Android, iOS, tvOS, Fire TV and web: dynamic ad insertion, VAST/VPAID, ad tracking and playback optimization. The reusable SDKs shipped in Mako, Walla, Arutz 12+, Reshet 13, HOT Play, NEXT TV, Globes and Israel Hayom.',
   },
+];
+
+export const EARLIER_ROLES: readonly Role[] = [
   {
     id: 'exent',
     period: 'Mar 2015 – Nov 2015',
