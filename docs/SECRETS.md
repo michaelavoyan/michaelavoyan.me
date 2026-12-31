@@ -77,8 +77,12 @@ workflow on an existing tag to confirm success.
 ## Guardrails
 
 - Secret scanning and push protection: both enabled on this public repository.
-- `main` branch protection: pull request required, required status check
-  `verify`, admins included, no force pushes, no deletions, conversation
-  resolution required.
+- Repository ruleset `main` on `main` (same shape as JobJade): pull request
+  required (0 approvals, stale reviews dismissed, conversation resolution,
+  extra approval for unattributed changes; merge/squash/rebase allowed), strict
+  required GitHub Actions check `verify`, no force pushes, no deletions.
+  Repository admins are the bypass actor for emergencies only.
+- `delete_branch_on_merge` is enabled; merge commits, squash and rebase are
+  allowed and auto-merge stays off.
 - Renovate digest pinning is configured in `renovate.json`; keep action pins
   as full commit SHAs.

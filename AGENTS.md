@@ -201,8 +201,11 @@ The full practice is in [`docs/RELEASE.md`](./docs/RELEASE.md) and the agent ski
   branches; a release is a `vX.Y.Z` tag on `main` with notes in `docs/releases/vX.Y.Z.md`.
 - One branch = one concern, short-lived (hours, two days max), named for the outcome. Merge via PR
   and delete the branch; never push directly to `main`, never force-push.
-  - `main` is protected on GitHub: PR required (0 approving reviews so solo PRs can merge), required
-    CI check `verify`, no force pushes, no deletions, admins included. Never bypass protection.
+  - `main` is protected by the repository ruleset `main` (same shape as JobJade): pull request
+    required (0 approving reviews so solo PRs can merge, stale reviews dismissed, conversation
+    resolution, extra approval for unattributed changes; merge/squash/rebase allowed), strict
+    required GitHub Actions check `verify`, no force pushes, no deletions. Repository admins are the
+    ruleset's bypass actor for emergencies only; never bypass as a routine.
 - Keep PRs small (guidance: about 400 changed lines excluding tests, docs and lockfiles). Separate
   refactors from behaviour changes. Incomplete work ships dark behind a flag, not on a branch.
 - Red trunk is reverted first, fixed forward in a new PR. Do not stack work on a red trunk.
