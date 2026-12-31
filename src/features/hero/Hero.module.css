@@ -6,6 +6,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   grid-template-areas:
+    'name name'
     'lead portrait'
     'body portrait';
   column-gap: clamp(32px, 6vw, 88px);
@@ -18,15 +19,12 @@
 }
 
 .name {
+  grid-area: name;
   color: var(--color-ink);
-  font-size: clamp(3.9rem, 8.2vw, 7.2rem);
+  font-size: clamp(2.1rem, 12.9vw, 10.75rem);
   font-weight: 780;
-  line-height: 0.86;
+  line-height: 0.95;
   letter-spacing: -0.045em;
-}
-
-.nameLine {
-  display: block;
   white-space: nowrap;
 }
 
@@ -41,7 +39,7 @@
 }
 
 .role {
-  margin-top: clamp(18px, 2vw, 26px);
+  margin-top: 0;
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: clamp(0.98rem, 1.15vw, 1.08rem);
@@ -123,21 +121,10 @@
 .portrait {
   grid-area: portrait;
   position: relative;
-  isolation: isolate;
   justify-self: end;
   align-self: center;
   width: min(100%, 420px);
   margin: 0;
-}
-
-.portrait::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 50%;
-  background: var(--color-navy-deep);
-  transform: translate(16px, 18px);
 }
 
 .portrait::after {
@@ -274,24 +261,17 @@
   .grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
+      'name'
       'lead'
       'body'
       'portrait';
     row-gap: var(--space-6);
   }
 
-  .name {
-    font-size: clamp(3.9rem, 11vw, 6.4rem);
-  }
-
   .portrait {
     justify-self: start;
     width: min(64vw, 280px);
-    margin: var(--space-1) 0 0 var(--space-2);
-  }
-
-  .portrait::before {
-    transform: translate(12px, 14px);
+    margin: var(--space-1) 0 0 0;
   }
 
   .deck {

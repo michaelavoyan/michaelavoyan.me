@@ -145,10 +145,13 @@ static site only; deploy the Worker manually when it changes.
     advances at large sizes) while shrinking the file from 149 KB to 46 KB.
 - **Motion**: one staggered entrance on the hero, disabled under `prefers-reduced-motion`.
 - **Recruiter-first fold**: name, explicit role line, availability marker and the
-  "Previously" line sit above the portrait on mobile (DOM and visual order are lead → body
-  → portrait), so title, proof and actions are visible on the first screen of a phone. The
+  "Previously" line sit above the portrait on mobile (DOM and visual order are name → lead →
+  body → portrait), so title, proof and actions are visible on the first screen of a phone. The
   "At a glance" stats sit in a full-width dark proof band directly under the hero.
-- **Portrait**: square crop shown in a circle; no career chart; no signature asset.
+- **Portrait**: square crop shown in a plain circle with no offset background shape (only the
+  border, soft shadow and accent dot remain); no career chart; no signature asset. The hero
+  name sits on one line above the two-column layout and scales with the viewport to stay on
+  one line inside the content gutters down to 280 px.
 - **Print**: header, footer, skip link, hero actions, portrait and the proof band are hidden;
   the work band prints ink-on-white with its intro colours overridden in
   `SectionIntro.module.css`.
