@@ -30,6 +30,21 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
+    id: 'appspot',
+    title: 'AppSpot',
+    meta: 'Google Play',
+    href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
+    summary:
+      'An Android app manager and launcher: shows every installed app with fast search and one-tap launch, rates each app Safe, Low, Medium or High risk from its permission combinations, and includes APK extraction, sharing and post-uninstall cleanup.',
+    stack: 'Android',
+    links: [
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
+      },
+    ],
+  },
+  {
     id: 'vcl-wallet-sdks',
     title: 'VCL Wallet SDKs',
     meta: 'Open source',
@@ -45,17 +60,21 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
-    id: 'appspot',
-    title: 'AppSpot',
-    meta: 'Google Play',
-    href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
+    id: 'pelephone-apps',
+    title: 'Pelephone Applications',
+    meta: 'Consumer apps',
+    href: 'https://play.google.com/store/apps/details?id=il.co.pelephone.musix.UI&hl=en',
     summary:
-      'An Android app manager and launcher: shows every installed app with fast search and one-tap launch, rates each app Safe, Low, Medium or High risk from its permission combinations, and includes APK extraction, sharing and post-uninstall cleanup.',
-    stack: 'Android',
+      'Flagship consumer apps serving millions of active users: Musix (Android, iOS), My Pelephone (Android, iOS), Fun Dial (Android, iOS) and Pelephone Launcher (Android). Built a custom audio streaming engine with adaptive bitrate, buffering optimization and offline caching.',
+    stack: 'Android, iOS, audio streaming',
     links: [
       {
-        label: 'Google Play',
-        href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
+        label: 'Musix on Google Play',
+        href: 'https://play.google.com/store/apps/details?id=il.co.pelephone.musix.UI&hl=en',
+      },
+      {
+        label: 'Musix on App Store',
+        href: 'https://itunes.apple.com/il/app/musix/id353765128?mt=8',
       },
     ],
   },
