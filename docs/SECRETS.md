@@ -1,0 +1,84 @@
+# Secrets
+
+Short version: **a secret exists only when a workflow consumes it.** The site
+needs no secrets to build, test or run; CI, the monitor and the release notes
+job are secret-free.
+
+## Inventory
+
+| Name                    | Purpose                                                                                                    | Where it runs                               | Kind                               |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------- |
+| `CLOUDFLARE_API_TOKEN`  | Deploy `dist/` to Cloudflare Pages (`michaelavoyan-me`)                                                    | `deploy` workflow, tag/manual dispatch only | Repository secret                  |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account for the deploy                                                                          | `deploy` workflow, tag/manual dispatch only | Repository secret                  |
+| `HEALTH_URL`            | Optional override of the monitored origin (for example the `pages.dev` host while a domain is unavailable) | `monitor` workflow env                      | Repository variable (not a secret) |
+| `GITHUB_TOKEN`          | Publish a GitHub release, read Actions metadata                                                            | `release` publish job, monitor              | Built in, not stored               |
+
+Not secrets and never stored as such: node versions, the `michaelavoyan-me`
+project name, canonical URLs, thresholds.
+
+## Rules
+
+1. **No unused secrets.** A credential in repository settings that no job reads
+   is exposure without benefit.
+2. **Secrets never run on `pull_request`.** Jobs that read
+   `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` run only on a `v*` tag or a
+   manual dispatch of an existing tag. CI (`ci.yml`) and `monitor.yml` use no
+   repository secrets; the release `publish` job gets `contents: write` only
+   and runs after tag validation and the full verify job.
+3. **Least privilege per job.** Workflows declare `permissions`; checkouts in
+   secret-bearing jobs use `persist-credentials: false`.
+4. **Local keys never enter the repo.** `.env`, `.env.*`, `.dev.vars*` and
+   `.wrangler/` are gitignored. Local deploys use Wrangler's own login store
+   (`npx wrangler login`), not a checked-in token.
+5. **Revoke first, create second.** On suspected exposure, revoke the token at
+   Cloudflare and issue a new one.
+
+## Cloudflare deploy token
+
+Create the token in **Cloudflare dashboard → My Profile → API Tokens → Create
+Token → Create Custom Token**:
+
+- Permission: **Account → Cloudflare Pages → Edit** (scope to the account that
+  owns `michaelavoyan-me`)
+- Nothing else: no DNS, no Workers, no account settings.
+
+Store it and the account ID:
+
+```bash
+gh secret set CLOUDFLARE_API_TOKEN
+gh secret set CLOUDFLARE_ACCOUNT_ID
+```
+
+Without these secrets the tagged deploy prints a warning and skips the upload
+(CI still passes); publish locally with `npm run deploy` after `npx wrangler
+login` instead.
+
+## Domain DNS and redirect rules
+
+The `michaelavoyan.me` zone lives in the same Cloudflare account. DNS records
+and the optional `www` → apex Redirect Rule are managed in the Cloudflare
+dashboard (or an API token with Zone → DNS → Edit and Zone → Rulesets → Edit).
+On the machine that set this up, the Wrangler OAuth login reported `zone (read)`
+only, so it could not change DNS or rules (check with `npx wrangler whoami`);
+`scripts/health-check.ts` and `scripts/production-smoke.ts` verify the
+resulting public behaviour.
+
+The `www.michaelavoyan.me` → `https://michaelavoyan.me/` Redirect Rule is
+optional for serving the site (both hosts return 200 while both are attached)
+but required for `npm run test:production`, whose canonical-host check expects
+the 301.
+
+## Rotation
+
+On suspected exposure or when a token holder leaves: revoke at Cloudflare,
+create a replacement with the same scope, `gh secret set` it, run the `deploy`
+workflow on an existing tag to confirm success.
+
+## Guardrails
+
+- Secret scanning and push protection: both enabled on this public repository.
+- `main` branch protection: pull request required, required status check
+  `verify`, admins included, no force pushes, no deletions, conversation
+  resolution required.
+- Renovate digest pinning is configured in `renovate.json`; keep action pins
+  as full commit SHAs.

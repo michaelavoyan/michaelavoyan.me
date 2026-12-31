@@ -1,0 +1,60 @@
+/* Design tokens: the only source of colour, type, spacing and radius values. */
+
+:root {
+  color-scheme: light;
+
+  --color-paper: #f6f6f2;
+  --color-paper-deep: #eceee7;
+  --color-surface: #ffffff;
+  --color-ink: #0f1e36;
+  --color-body: #2c384b;
+  --color-muted: #5a6474;
+  --color-navy: #1d4379;
+  --color-navy-deep: #12294a;
+  --color-mist: #90a5c0;
+  --color-accent: #d9491d;
+  --color-line: #dfe1d8;
+  --color-line-strong: #c7cabe;
+  --color-on-dark: rgba(255, 255, 255, 0.84);
+  --color-on-dark-muted: #b9c7db;
+  --color-footer-text: #cbd5e4;
+  --color-line-dark: rgba(255, 255, 255, 0.16);
+  --color-pill-border: rgba(255, 255, 255, 0.3);
+  --color-pill-border-hover: rgba(255, 255, 255, 0.6);
+  --color-pill-hover: rgba(255, 255, 255, 0.1);
+  --color-ghost-hover: rgba(15, 30, 54, 0.04);
+  --color-header-bg: rgba(246, 246, 242, 0.88);
+
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.82rem;
+  --text-sm: 0.9rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --wrap: 1160px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-gap: clamp(72px, 9vw, 120px);
+
+  --shadow-portrait: 0 1px 0 rgba(15, 30, 54, 0.04), 0 30px 60px -36px rgba(18, 41, 74, 0.45);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 0.18s;
+  --duration-rise: 0.65s;
+}

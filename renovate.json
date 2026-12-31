@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "pinDigests": true,
+  "packageRules": [
+    {
+      "description": "CI runs Node 24 (satisfies engines >=22.18); raising the declared floor is a support decision, not a dependency bump.",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["node"],
+      "enabled": false
+    },
+    {
+      "description": "Blocked by peer tooling: eslint-plugin-jsx-a11y 6.10.2 supports eslint <=9 and typescript-eslint 8.79.0 declares typescript <6.1.0. Patch/minor security fixes still flow; revisit when the toolchains support newer majors.",
+      "matchPackageNames": ["eslint", "@eslint/js", "typescript"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+name: monitor
+
+# Scheduled read-only production health check (prerendered HTML contract, core
+# assets, resume PDF, robots/sitemap, 404). No secrets, no writes. The origin
+# defaults to https://michaelavoyan.me; a repository variable HEALTH_URL may
+# point it at https://michaelavoyan-me.pages.dev while the domain is unavailable.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+
+      - name: Check production health
+        env:
+          HEALTH_URL: ${{ vars.HEALTH_URL }}
+        run: node scripts/health-check.ts

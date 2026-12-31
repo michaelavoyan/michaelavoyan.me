@@ -1,0 +1,262 @@
+.hero {
+  padding-block: clamp(44px, 6.5vw, 84px) clamp(64px, 8vw, 108px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-areas:
+    'lead portrait'
+    'body portrait'
+    'stats portrait';
+  column-gap: clamp(32px, 6vw, 88px);
+  row-gap: clamp(22px, 2.6vw, 34px);
+  align-items: start;
+}
+
+.lead {
+  grid-area: lead;
+}
+
+.name {
+  color: var(--color-ink);
+  font-size: clamp(3.15rem, 7vw, 5.85rem);
+  font-weight: 740;
+  line-height: 0.94;
+  letter-spacing: -0.038em;
+}
+
+.role {
+  margin-top: clamp(14px, 1.6vw, 20px);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.roleSep {
+  margin: 0 0.3em;
+  color: var(--color-mist);
+}
+
+.roleSpec {
+  color: var(--color-navy);
+  font-weight: 500;
+}
+
+.deck {
+  max-width: 26ch;
+  margin-top: var(--space-3);
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  font-weight: 540;
+  line-height: 1.16;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.body {
+  grid-area: body;
+}
+
+.text {
+  max-width: 55ch;
+  color: var(--color-body);
+  font-size: var(--text-lg);
+  line-height: 1.64;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: 26px;
+}
+
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: var(--space-5);
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.statusDot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 0.42em;
+  border-radius: 3px;
+  background: var(--color-accent);
+}
+
+.trust {
+  margin-top: 10px;
+  color: var(--color-body);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.trustLabel {
+  color: var(--color-muted);
+}
+
+.stats {
+  grid-area: stats;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(24px, 4vw, 52px);
+  row-gap: var(--space-4);
+  margin: 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.statValue {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 680;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  max-width: 16ch;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.portrait {
+  grid-area: portrait;
+  justify-self: end;
+  align-self: center;
+  width: min(100%, 400px);
+  margin: 0;
+}
+
+.portrait picture {
+  display: block;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  background: var(--color-paper-deep);
+  box-shadow: var(--shadow-portrait);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .name,
+  .role,
+  .deck,
+  .text,
+  .actions,
+  .status,
+  .trust,
+  .stats,
+  .portrait {
+    animation: rise var(--duration-rise) var(--ease-out) both;
+  }
+
+  .role {
+    animation-delay: 0.04s;
+  }
+
+  .deck {
+    animation-delay: 0.08s;
+  }
+
+  .portrait {
+    animation-delay: 0.1s;
+  }
+
+  .text {
+    animation-delay: 0.12s;
+  }
+
+  .actions {
+    animation-delay: 0.18s;
+  }
+
+  .status {
+    animation-delay: 0.22s;
+  }
+
+  .trust {
+    animation-delay: 0.26s;
+  }
+
+  .stats {
+    animation-delay: 0.28s;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'lead'
+      'body'
+      'portrait'
+      'stats';
+    row-gap: var(--space-6);
+  }
+
+  .portrait {
+    justify-self: start;
+    width: min(64vw, 280px);
+    margin-top: var(--space-1);
+  }
+
+  .deck {
+    max-width: 24ch;
+  }
+}
+
+@media (max-width: 600px) {
+  .roleSep {
+    display: none;
+  }
+
+  .roleSpec {
+    display: block;
+  }
+}
+
+@media print {
+  .actions,
+  .portrait {
+    display: none;
+  }
+}

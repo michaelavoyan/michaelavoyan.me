@@ -1,0 +1,40 @@
+.fallback {
+  max-width: 34rem;
+  margin: 12vh auto;
+  padding: var(--space-8);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.title {
+  margin-bottom: var(--space-3);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 680;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.body {
+  margin-bottom: var(--space-6);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.action {
+  padding: 11px var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-navy);
+  color: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: var(--color-navy-deep);
+}

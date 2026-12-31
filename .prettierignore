@@ -1,0 +1,8 @@
+dist/
+.ssr/
+coverage/
+node_modules/
+public/
+package-lock.json
+.eslintcache
+.opencode/

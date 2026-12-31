@@ -1,0 +1,39 @@
+export const SITE = {
+  email: 'michael.avoyan@gmail.com',
+  resume: '/files/michael-avoyan-resume.pdf',
+  links: {
+    jobjade: 'https://jobjade.com',
+    jobjadeSource: 'https://github.com/michaelavoyan/JobJade',
+    github: 'https://github.com/michaelavoyan',
+    linkedin: 'https://www.linkedin.com/in/michael-avoyan/',
+    medium: 'https://medium.com/@michael.avoyan',
+    certifications: 'https://www.linkedin.com/in/michael-avoyan/details/certifications/',
+  },
+} as const;
+
+export interface NavItem {
+  readonly label: string;
+  readonly href: string;
+}
+
+export const NAV_ITEMS: readonly NavItem[] = [
+  {label: 'Experience', href: '#experience'},
+  {label: 'Expertise', href: '#expertise'},
+  {label: 'Work', href: '#work'},
+  {label: 'Writing', href: '#writing'},
+  {label: 'About', href: '#about'},
+];
+
+export interface FooterLink {
+  readonly label: string;
+  readonly href: string;
+  readonly newTab?: boolean;
+}
+
+export const FOOTER_LINKS: readonly FooterLink[] = [
+  {label: 'GitHub', href: SITE.links.github},
+  {label: 'LinkedIn', href: SITE.links.linkedin},
+  {label: 'Medium', href: SITE.links.medium},
+  {label: 'Email', href: `mailto:${SITE.email}`},
+  {label: 'CV (PDF)', href: SITE.resume, newTab: true},
+];
