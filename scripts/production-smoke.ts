@@ -83,10 +83,12 @@ if (base === CANONICAL_ORIGIN) {
   });
 
   await check('www->apex', async () => {
-    const res = await get('https://www.michaelavoyan.me/');
+    const probe = '/__www_probe__?x=1&y=2';
+    const expected = `https://michaelavoyan.me${probe}`;
+    const res = await get(`https://www.michaelavoyan.me${probe}`);
     expect([301, 308].includes(res.status), `status ${String(res.status)}`);
     const location = res.headers.get('location') ?? '';
-    expect(location.startsWith('https://michaelavoyan.me/'), `location ${location || 'missing'}`);
+    expect(location === expected, `location ${location || 'missing'} (expected ${expected})`);
     return `status=${String(res.status)} location=${location}`;
   });
 } else {

@@ -59,5 +59,5 @@ tagging a new release, the `release-auditor` specialist checks all of the above.
 `monitor.yml` runs the read-only `scripts/health-check.ts` every 6 hours; it
 does not cover security headers or the `www` redirect. Run
 `npm run test:production` (headers, redirects, assets, 404, browser) against
-the canonical domain after each deploy; the `www` → apex Redirect Rule is
-required for that check to pass.
+the canonical domain after each deploy; its `www` → apex check expects the 301
+served by the `michaelavoyan-www-redirect` Worker route (`cloudflare/www-redirect/`).

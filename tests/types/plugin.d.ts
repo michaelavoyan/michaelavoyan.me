@@ -43,3 +43,8 @@ declare module '*/agents-orchestrator/workflows/production-test.js' {
   import type {OrchestratorContext} from '*/agents-orchestrator/workflows/pr-review.js';
   export function registerProductionTestWorkflow(ctx: OrchestratorContext): Promise<void>;
 }
+
+declare module '*/cloudflare/www-redirect/index.js' {
+  const worker: {fetch(request: Request): Promise<Response>};
+  export default worker;
+}
