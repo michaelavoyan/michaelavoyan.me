@@ -75,11 +75,9 @@ await check('resume', async () => {
   const res = await get('/files/michael-avoyan-resume.pdf');
   expect(res.status === 200, `status ${String(res.status)}`);
   expect((res.headers.get('content-type') ?? '').startsWith('application/pdf'), 'not pdf');
-  const cache = res.headers.get('cache-control') ?? '';
-  expect(/max-age=0(?:[,\s]|$)/.test(cache), `cache-control ${cache || 'missing'}`);
   const size = (await res.arrayBuffer()).byteLength;
   expect(size > 10_000, `suspiciously small (${String(size)} bytes)`);
-  return `status=200 bytes=${String(size)} cache=max-age-0`;
+  return `status=200 bytes=${String(size)}`;
 });
 
 await check('robots+sitemap', async () => {

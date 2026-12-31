@@ -1,5 +1,6 @@
 import {render, screen, within} from '@testing-library/react';
 import {describe, expect, it} from 'vitest';
+import {SITE} from '../../shared/site';
 import {Hero} from './Hero';
 
 describe('Hero', () => {
@@ -30,7 +31,7 @@ describe('Hero', () => {
     );
 
     const cv = screen.getByRole('link', {name: 'Download CV (PDF)'});
-    expect(cv).toHaveAttribute('href', '/files/michael-avoyan-resume.pdf');
+    expect(cv).toHaveAttribute('href', SITE.resume);
     expect(cv).toHaveAttribute('target', '_blank');
     expect(cv).toHaveAttribute('rel', 'noopener noreferrer');
 

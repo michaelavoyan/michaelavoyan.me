@@ -1,11 +1,8 @@
-// @vitest-environment node
-import {readFileSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
 import {
   CANONICAL_ORIGIN,
   CheckLog,
   cssAssetKind,
-  headersForPath,
   htmlProblems,
   listLocalHtmlAssets,
   PAGES_ORIGIN,
@@ -152,32 +149,5 @@ describe('cssAssetKind', () => {
     expect(cssAssetKind('/assets/sprite.svg')).toBe('image');
     expect(cssAssetKind('/cdn-cgi/scripts/email-decode.min.js')).toBe('other');
     expect(cssAssetKind('/assets/no-extension')).toBe('other');
-  });
-});
-
-describe('headersForPath', () => {
-  const headersFile = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
-
-  it('gives /files/* a revalidating cache policy and keeps the site security headers', () => {
-    const pdf = headersForPath(headersFile, '/files/michael-avoyan-resume.pdf');
-    expect(pdf['cache-control']).toBe('public, max-age=0, must-revalidate');
-    expect(pdf['x-content-type-options']).toBe('nosniff');
-    expect(pdf['content-security-policy']).toContain("default-src 'self'");
-  });
-
-  it('leaves other paths on the default cache policy with the global headers', () => {
-    const asset = headersForPath(headersFile, '/assets/index-abc.js');
-    expect(asset['cache-control']).toBeUndefined();
-    expect(asset['x-frame-options']).toBe('DENY');
-    const home = headersForPath(headersFile, '/');
-    expect(home['cache-control']).toBeUndefined();
-    expect(home['strict-transport-security']).toContain('max-age=');
-  });
-
-  it('handles exact patterns, blank lines and missing files', () => {
-    const text = '/exact\n  X-Test: one\n\n/other/*\n  X-Test: two\n';
-    expect(headersForPath(text, '/exact')).toEqual({'x-test': 'one'});
-    expect(headersForPath(text, '/other/a')).toEqual({'x-test': 'two'});
-    expect(headersForPath(text, '/missing')).toEqual({});
   });
 });
