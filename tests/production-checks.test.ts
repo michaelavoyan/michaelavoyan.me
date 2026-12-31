@@ -2,6 +2,7 @@ import {describe, expect, it} from 'vitest';
 import {
   CANONICAL_ORIGIN,
   CheckLog,
+  cssAssetKind,
   htmlProblems,
   listLocalHtmlAssets,
   PAGES_ORIGIN,
@@ -136,5 +137,17 @@ describe('resolveChromePath', () => {
     expect(resolveChromePath({})).toBe(
       '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     );
+  });
+});
+
+describe('cssAssetKind', () => {
+  it('classifies fonts, images and other css assets, ignoring query and hash', () => {
+    expect(cssAssetKind('/assets/fonts/instrument-sans-latin.woff2')).toBe('font');
+    expect(cssAssetKind('/assets/fonts/font.woff?v=2')).toBe('font');
+    expect(cssAssetKind('/assets/logo-white.png')).toBe('image');
+    expect(cssAssetKind('/assets/og-image.jpg#crop')).toBe('image');
+    expect(cssAssetKind('/assets/sprite.svg')).toBe('image');
+    expect(cssAssetKind('/cdn-cgi/scripts/email-decode.min.js')).toBe('other');
+    expect(cssAssetKind('/assets/no-extension')).toBe('other');
   });
 });

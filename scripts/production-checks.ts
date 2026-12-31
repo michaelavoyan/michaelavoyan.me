@@ -113,3 +113,13 @@ export function htmlProblems(html: string): string[] {
   }
   return problems;
 }
+
+export type CssAssetKind = 'font' | 'image' | 'other';
+
+/** Classify a root-relative CSS url() by extension, ignoring queries and fragments. */
+export function cssAssetKind(path: string): CssAssetKind {
+  const clean = path.split(/[?#]/, 1)[0] ?? '';
+  if (/\.(woff2?|ttf|otf)$/i.test(clean)) return 'font';
+  if (/\.(png|jpe?g|webp|avif|gif|svg)$/i.test(clean)) return 'image';
+  return 'other';
+}

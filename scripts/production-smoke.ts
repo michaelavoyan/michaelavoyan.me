@@ -14,6 +14,7 @@ import puppeteer from 'puppeteer-core';
 import {
   CANONICAL_ORIGIN,
   CheckLog,
+  cssAssetKind,
   htmlProblems,
   listLocalHtmlAssets,
   resolveChromePath,
@@ -130,10 +131,11 @@ await check('css assets', async () => {
       const res = await get(asset);
       if (res.status !== 200) failures.push(`${asset} status ${String(res.status)}`);
       const type = res.headers.get('content-type') ?? '';
-      if (/\.(woff2?|ttf|otf)$/i.test(asset)) {
+      const kind = cssAssetKind(asset);
+      if (kind === 'font') {
         fonts += 1;
         if (!type.startsWith('font/')) failures.push(`${asset} content-type ${type || 'missing'}`);
-      } else if (/\.(png|jpe?g|webp|avif|gif|svg)$/i.test(asset)) {
+      } else if (kind === 'image') {
         if (!type.startsWith('image/')) failures.push(`${asset} content-type ${type || 'missing'}`);
       }
     }
