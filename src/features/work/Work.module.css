@@ -88,20 +88,6 @@
   line-height: 1.45;
 }
 
-.projectCompact {
-  padding-bottom: 0;
-}
-
-.projectCompact h3 {
-  font-size: 1.25rem;
-  font-weight: 680;
-}
-
-.projectCompact .summary {
-  margin-bottom: var(--space-4);
-  font-size: 0.96rem;
-}
-
 .links {
   display: flex;
   flex-wrap: wrap;
