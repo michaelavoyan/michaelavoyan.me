@@ -133,8 +133,8 @@ static site only; deploy the Worker manually when it changes.
 - **Palette**: brand navy `#1D4379`, deepened to `#12294A` for the work band and footer;
   paper `#F6F6F2`; ink `#0F1E36`. `#90A5C0` (logo blue-grey) is decorative only and never
   body copy. Accent `#D9491D` marks the present and the calls to attention: availability
-  marker, focus ring, OG dot, the terminal dot on the hero name, the header signal bar,
-  the rule above each section heading, and the Contact dot.
+  marker, focus ring, OG dot, the terminal dot on the hero name, the portrait accent dot,
+  the header signal bar, the rule above each section heading, and the Contact dot.
 - **Type**: Bricolage Grotesque for display, Instrument Sans for body. Both are SIL OFL,
   self-hosted in `public/assets/fonts/` with their licences.
   - `instrument-sans-latin.woff2` — Fontsource `@fontsource-variable/instrument-sans`
@@ -145,12 +145,13 @@ static site only; deploy the Worker manually when it changes.
     advances at large sizes) while shrinking the file from 149 KB to 46 KB.
 - **Motion**: one staggered entrance on the hero, disabled under `prefers-reduced-motion`.
 - **Recruiter-first fold**: name, explicit role line, availability marker and the
-  "Previously" line sit above the portrait on mobile (DOM and visual order are lead → body
-  → portrait), so title, proof and actions are visible on the first screen of a phone. The
+  "Previously" line sit above the portrait on mobile (DOM and visual order are name → lead →
+  body → portrait), so title, proof and actions are visible on the first screen of a phone. The
   "At a glance" stats sit in a full-width dark proof band directly under the hero.
-- **Portrait**: square crop shown in a plain circle with no background shape; no career chart;
-  no signature asset. The hero name sits on one line above the two-column layout and scales
-  with the viewport to stay on one line down to 320 px.
+- **Portrait**: square crop shown in a plain circle with no offset background shape (only the
+  border, soft shadow and accent dot remain); no career chart; no signature asset. The hero
+  name sits on one line above the two-column layout and scales with the viewport to stay on
+  one line inside the content gutters down to 280 px.
 - **Print**: header, footer, skip link, hero actions, portrait and the proof band are hidden;
   the work band prints ink-on-white with its intro colours overridden in
   `SectionIntro.module.css`.

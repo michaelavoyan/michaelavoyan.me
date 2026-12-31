@@ -16,7 +16,7 @@ const browser = await puppeteer.launch({
   args: ['--hide-scrollbars'],
 });
 
-const report = {overflow: [], consoleErrors: [], axe: [], print: [], links: []};
+const report = {overflow: [], nameOverflow: [], consoleErrors: [], axe: [], print: [], links: []};
 
 // 1. Overflow + console errors at several widths.
 for (const width of [320, 390, 768, 1024, 1440]) {
@@ -49,6 +49,14 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     };
   });
   if (m.scrollWidth > m.clientWidth + 1) report.overflow.push({width, ...m});
+  const nameFit = await page.evaluate(() => {
+    const el = document.querySelector('h1');
+    if (!el) return null;
+    return {scrollWidth: el.scrollWidth, clientWidth: el.clientWidth};
+  });
+  if (nameFit && nameFit.scrollWidth > nameFit.clientWidth + 1) {
+    report.nameOverflow.push({width, ...nameFit});
+  }
   if (errors.length) report.consoleErrors.push({width, errors});
   await page.close();
 }
