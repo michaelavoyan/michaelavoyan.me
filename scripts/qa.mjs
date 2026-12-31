@@ -7,7 +7,8 @@ const require = createRequire(import.meta.url);
 const axeSource = require('axe-core').source;
 
 const BASE = 'http://localhost:3000';
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME =
+  process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const browser = await puppeteer.launch({
   executablePath: CHROME,

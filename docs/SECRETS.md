@@ -74,8 +74,11 @@ On suspected exposure or when a token holder leaves: revoke at Cloudflare,
 create a replacement with the same scope, `gh secret set` it, run the `deploy`
 workflow on an existing tag to confirm success.
 
-## Guardrails to enable once
+## Guardrails
 
-- Secret scanning and push protection (enabled on this public repository).
+- Secret scanning and push protection: both enabled on this public repository.
+- `main` branch protection: pull request required, required status check
+  `verify`, admins included, no force pushes, no deletions, conversation
+  resolution required.
 - Renovate digest pinning is configured in `renovate.json`; keep action pins
   as full commit SHAs.

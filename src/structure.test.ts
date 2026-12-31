@@ -15,11 +15,13 @@ const ALLOWED_RELATIVE: Record<Layer, readonly string[]> = {
 };
 
 const ALLOWED_PACKAGES: Record<Layer, readonly RegExp[]> = {
-  features: [/^react(-dom)?(\/|$)/, /^@testing-library\//, /^vitest(\/|$)/],
-  components: [/^react(-dom)?(\/|$)/, /^@testing-library\//, /^vitest(\/|$)/],
+  features: [/^react(-dom)?(\/|$)/],
+  components: [/^react(-dom)?(\/|$)/],
   shared: [],
   styles: [],
 };
+
+const TEST_ONLY_PACKAGES: readonly RegExp[] = [/^@testing-library\//, /^vitest(\/|$)/];
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((entry) => {
@@ -64,7 +66,11 @@ export function evaluateImport(
   if (source === null) return null;
 
   if (!specifier.startsWith('.')) {
-    const allowed = ALLOWED_PACKAGES[source.layer].some((pattern) => pattern.test(specifier));
+    const isTestFile = /\.test\.tsx?$/.test(relFrom);
+    const allowedPatterns = isTestFile
+      ? [...ALLOWED_PACKAGES[source.layer], ...TEST_ONLY_PACKAGES]
+      : ALLOWED_PACKAGES[source.layer];
+    const allowed = allowedPatterns.some((pattern) => pattern.test(specifier));
     return allowed ? null : `${relFrom} (${source.layer}) may not import package "${specifier}"`;
   }
 
@@ -122,6 +128,12 @@ describe('module boundaries', () => {
     expect(evaluateImport(hero, '../../shared/site', root)).toBeNull();
     expect(evaluateImport(hero, '../../components/cx', root)).toBeNull();
     expect(evaluateImport(hero, 'react', root)).toBeNull();
+    expect(evaluateImport(hero, 'vitest', root)).toContain('package');
+    expect(evaluateImport(hero, '@testing-library/react', root)).toContain('package');
+    expect(evaluateImport(hero.replace('Hero.tsx', 'Hero.test.tsx'), 'vitest', root)).toBeNull();
+    expect(
+      evaluateImport(hero.replace('Hero.tsx', 'Hero.test.tsx'), '@testing-library/react', root),
+    ).toBeNull();
 
     expect(evaluateImport(hero, '../../features/site/SiteFooter', root)).toContain(
       'another feature',

@@ -42,12 +42,17 @@ export default tseslint.config(
     },
   },
   {
-    files: ['vite.config.ts', 'scripts/**/*.{ts,mjs}'],
+    files: ['vite.config.ts', 'scripts/**/*.{ts,mjs}', '.opencode/plugins/**/*.js'],
     ...js.configs.recommended,
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
       globals: {...globals.node, ...globals.browser},
     },
+  },
+  {
+    // The orchestrator runtime deliberately strips control characters from untrusted scope values.
+    files: ['.opencode/plugins/**/*.js'],
+    rules: {'no-control-regex': 'off'},
   },
 );

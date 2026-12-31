@@ -86,7 +86,7 @@ scripts/                   dev-only tooling: qa, prerender, og render, asset gen
 
 ## Content and public surface
 
-- The repository is public under the [MIT License](./LICENSE). Never commit secrets, tokens, local
+- The repository is public under the [MIT License](./LICENSE). Never commit secrets, tokens, machine-specific absolute
   paths, `.env*` files or personal data beyond the public CV/contact details the site already shows.
 
 - Every claim must be traceable to `~/Documents/Michael_Avoyan_CV.pdf` (copy changes update the CV

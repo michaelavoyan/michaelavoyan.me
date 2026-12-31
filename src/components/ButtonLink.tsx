@@ -1,5 +1,5 @@
 import type {AnchorHTMLAttributes, ReactNode} from 'react';
-import {isExternalHref} from './ExternalLink';
+import {linkTargetProps} from './ExternalLink';
 import {cx} from './cx';
 import styles from './ButtonLink.module.css';
 
@@ -18,7 +18,7 @@ export interface ButtonLinkProps extends Omit<
   children: ReactNode;
 }
 
-/** Anchor styled as a button. External http(s) links open safely via the shared rule. */
+/** Anchor styled as a button. Safe target/rel attributes come from the shared link rule. */
 export function ButtonLink({
   href,
   variant = 'primary',
@@ -27,15 +27,12 @@ export function ButtonLink({
   children,
   ...rest
 }: ButtonLinkProps) {
-  const externalProps =
-    isExternalHref(href) || newTab ? {target: '_blank', rel: 'noopener noreferrer'} : {};
-
   return (
     <a
       className={cx(styles.button, styles[variant], size === 'sm' && styles.small)}
       href={href}
       {...rest}
-      {...externalProps}
+      {...linkTargetProps(href, newTab)}
     >
       {children}
     </a>

@@ -19,3 +19,4 @@ coverage/
 
 # Wrangler local state
 .wrangler/
+.eslintcache

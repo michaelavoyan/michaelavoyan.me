@@ -437,7 +437,7 @@ Review documentation changes and affected active docs for:
 - Redundancy: duplicated sections that should point to one source instead of
   drifting; preserve unique technical information.
 - Repository content rules: no unsupported claims or invented metrics, no
-  placeholder or testimonial text, no mention of a signature asset, canonical
+  placeholder or testimonial text, no shipped signature asset file (notes documenting its removal are fine), canonical
   URL consistent with `https://michaelavoyan.me/`.
 - Clarity and brevity: no decorative copy, no developer-facing detail users
   cannot act on.
