@@ -53,20 +53,20 @@ Without these secrets the tagged deploy prints a warning and skips the upload
 (CI still passes); publish locally with `npm run deploy` after `npx wrangler
 login` instead.
 
-## Domain DNS and redirect rules
+## Domain, DNS and the www redirect
 
-The `michaelavoyan.me` zone lives in the same Cloudflare account. DNS records
-and the optional `www` → apex Redirect Rule are managed in the Cloudflare
-dashboard (or an API token with Zone → DNS → Edit and Zone → Rulesets → Edit).
-On the machine that set this up, the Wrangler OAuth login reported `zone (read)`
-only, so it could not change DNS or rules (check with `npx wrangler whoami`);
-`scripts/health-check.ts` and `scripts/production-smoke.ts` verify the
-resulting public behaviour.
-
-The `www.michaelavoyan.me` → `https://michaelavoyan.me/` Redirect Rule is
-optional for serving the site (both hosts return 200 while both are attached)
-but required for `npm run test:production`, whose canonical-host check expects
-the 301.
+The `michaelavoyan.me` zone lives in the same Cloudflare account. The Pages
+project `michaelavoyan-me` serves the apex custom domain `michaelavoyan.me`.
+`www.michaelavoyan.me` is a Worker route (`www.michaelavoyan.me/*` → Worker
+`michaelavoyan-www-redirect`, source in `cloudflare/www-redirect/`) that returns
+a 301 to `https://michaelavoyan.me/` preserving path and query; redeploy it with
+`npm run deploy:www-redirect` using a Wrangler login with Workers Scripts/Routes
+edit (the local OAuth login used for this has `workers (write)`,
+`workers_scripts (write)`, `workers_routes (write)`, `pages (write)` and
+`zone (read)`; check with `npx wrangler whoami`). No Cloudflare Redirect Rule is
+used. DNS records need Cloudflare dashboard access or a token with Zone → DNS →
+Edit. `scripts/health-check.ts` and `scripts/production-smoke.ts` verify the
+resulting public behaviour, including the `www` 301.
 
 ## Rotation
 

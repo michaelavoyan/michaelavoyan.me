@@ -40,6 +40,7 @@ src/
   structure.test.ts      dependency-direction guard
 tests/                   agent-policy, orchestrator and production-check specs
 .opencode/               orchestrator plugin, subagents, commands, trunk-based-development skill
+cloudflare/www-redirect/ www -> apex Worker (index.js + wrangler.jsonc)
 docs/                    RELEASE.md, SECRETS.md, DECISIONS.md, AGENTIC_FLOW.md, releases/vX.Y.Z.md notes
 scripts/
   prerender.mjs          injects rendered markup into dist/index.html, drops .ssr/
@@ -76,6 +77,7 @@ npm run test:production  # read-only production smoke (add -- --no-browser to sk
 npm run assets         # regenerate logo/favicons/portrait from ~/Documents sources
 npm run og             # re-render public/assets/og-image.jpg from scripts/og.html
 npm run deploy         # build + publish dist/ to Cloudflare Pages
+npm run deploy:www-redirect  # deploy the www -> apex Worker route (cloudflare/www-redirect)
 ```
 
 Local QA flow:
@@ -88,8 +90,9 @@ npm run qa
 
 ## Deploy
 
-Hosted on **Cloudflare Pages** (project `michaelavoyan-me`; custom domains `michaelavoyan.me`
-and `www.michaelavoyan.me`). CI (`.github/workflows/ci.yml`) runs typecheck, lint,
+Hosted on **Cloudflare Pages** (project `michaelavoyan-me`; custom domain `michaelavoyan.me`).
+`www.michaelavoyan.me` is 301-redirected to the apex by a small Cloudflare Worker
+(`cloudflare/www-redirect/`, route `www.michaelavoyan.me/*`). CI (`.github/workflows/ci.yml`) runs typecheck, lint,
 format check, agent-permission sync, tests and build on every PR and on `main`; it does not
 deploy. No secrets are
 stored in the repository.
@@ -114,18 +117,14 @@ nosniff, frame denial, referrer and permissions policy) come from `public/_heade
 Cloudflare Pages to every response; the CSP allows the Cloudflare Web Analytics beacon the zone
 injects automatically.
 
-DNS in the `michaelavoyan.me` Cloudflare zone (Cloudflare flattens the apex CNAME into A/AAAA
-records):
-
-| Type  | Name  | Target                       | Proxy   |
-| ----- | ----- | ---------------------------- | ------- |
-| CNAME | `@`   | `michaelavoyan-me.pages.dev` | Proxied |
-| CNAME | `www` | `michaelavoyan-me.pages.dev` | Proxied |
-
-A Redirect Rule (hostname `www.michaelavoyan.me` → 301 `https://michaelavoyan.me/`) in the
-Cloudflare zone keeps the `www` host canonical. It is optional for serving the site but required
-for `npm run test:production` (the canonical-host check expects the 301); it lives in Cloudflare,
-not in this repo.
+DNS in the `michaelavoyan.me` Cloudflare zone: both hosts are proxied through Cloudflare (the
+apex CNAME is flattened to Cloudflare A/AAAA records). The Pages project serves the apex
+(`michaelavoyan.me`); `www.michaelavoyan.me` is handled by the Worker route
+`www.michaelavoyan.me/*` → Worker `michaelavoyan-www-redirect`, which returns a 301 to
+`https://michaelavoyan.me/` preserving path and query. The Worker source lives in
+[`cloudflare/www-redirect/`](./cloudflare/www-redirect); redeploy it with
+`npm run deploy:www-redirect` (Wrangler login with Workers Scripts/Routes edit). No Cloudflare
+Redirect Rule is needed, and `npm run test:production` asserts the 301.
 
 ## Design notes
 

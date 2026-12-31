@@ -42,7 +42,12 @@ export default tseslint.config(
     },
   },
   {
-    files: ['vite.config.ts', 'scripts/**/*.{ts,mjs}', '.opencode/plugins/**/*.js'],
+    files: [
+      'vite.config.ts',
+      'scripts/**/*.{ts,mjs}',
+      '.opencode/plugins/**/*.js',
+      'cloudflare/**/*.js',
+    ],
     ...js.configs.recommended,
     languageOptions: {
       ecmaVersion: 2022,

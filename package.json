@@ -25,6 +25,7 @@
     "health": "node scripts/health-check.ts",
     "test:production": "node scripts/production-smoke.ts",
     "deploy": "sh scripts/deploy.sh",
+    "deploy:www-redirect": "wrangler deploy --config cloudflare/www-redirect/wrangler.jsonc",
     "assets": "python3 scripts/generate-assets.py",
     "og": "node scripts/make-og.mjs"
   },

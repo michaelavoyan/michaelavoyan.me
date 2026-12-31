@@ -1,0 +1,11 @@
+{
+  "name": "michaelavoyan-www-redirect",
+  "main": "index.js",
+  "compatibility_date": "2026-12-31",
+  "routes": [
+    {
+      "pattern": "www.michaelavoyan.me/*",
+      "zone_name": "michaelavoyan.me",
+    },
+  ],
+}
