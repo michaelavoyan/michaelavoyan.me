@@ -29,24 +29,6 @@ export function Hero() {
             <p className={styles.deck}>I lead engineering teams and still build the hard parts.</p>
           </div>
 
-          <figure className={styles.portrait}>
-            <picture>
-              <source
-                type="image/webp"
-                srcSet="/assets/portrait-520.webp 520w, /assets/portrait-860.webp 860w"
-                sizes="(max-width: 900px) 280px, 420px"
-              />
-              <img
-                src="/assets/portrait-860.jpg"
-                alt="Michael Avoyan"
-                width="860"
-                height="860"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
-          </figure>
-
           <div className={styles.body}>
             <p className={styles.text}>
               19+ years in software and 9+ leading multidisciplinary teams across mobile, frontend
@@ -72,6 +54,24 @@ export function Hero() {
               Labs, REDspace, Pelephone
             </p>
           </div>
+
+          <figure className={styles.portrait}>
+            <picture>
+              <source
+                type="image/webp"
+                srcSet="/assets/portrait-520.webp 520w, /assets/portrait-860.webp 860w"
+                sizes="(max-width: 900px) 280px, 420px"
+              />
+              <img
+                src="/assets/portrait-860.jpg"
+                alt="Michael Avoyan"
+                width="860"
+                height="860"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          </figure>
         </div>
       </section>
 
