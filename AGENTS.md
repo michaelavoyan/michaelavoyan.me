@@ -93,8 +93,14 @@ scripts/                   dev-only tooling: qa, prerender, og render, asset gen
   first) and defensible in an interview. No invented metrics, quotes or logos.
 - No testimonials without written permission; no placeholder text ships.
 - No signature asset anywhere in the repo, docs or history.
-- `public/files/michael-avoyan-resume.pdf` is a copy of the current CV. When the CV changes, copy it
-  over and update the facts in the same PR.
+- `public/files/michael-avoyan-resume.pdf` is a copy of the current CV. When the owner provides an
+  updated CV, treat it as a full content-sync request: copy the PDF over and audit/update every
+  fact on the site in the same PR — hero stats, role line and intro, `index.html` metadata and
+  JSON-LD, `scripts/og.html` + regenerated `og-image.jpg`, experience roles (dates, titles, team
+  sizes, products, stack), expertise areas and toolkit, about prose and facts, contact copy, and
+  the tests that pin them. Historical release notes (`docs/releases/vX.Y.Z.md`) describe past tag
+  trees and are not rewritten. Run `npm run verify`, `npm run qa`, and `npm run og` when metrics
+  or the role line change.
 - Canonical/OG/JSON-LD, `robots.txt`, `sitemap.xml` and the OG template use `https://michaelavoyan.me/`;
   the self-contained `404.html` links home to `/`.
 

@@ -15,8 +15,8 @@ export const FEATURED_ROLES: readonly Role[] = [
     title: 'Founder & AI Architect',
     company: 'JobJade',
     companyUrl: 'https://jobjade.com',
-    body: 'Building a local-first AI job-search product: it turns a CV into a planned search and an explainable, ranked shortlist, with candidate data kept in the browser. I designed the AI pipeline end to end — profile extraction, search planning, company discovery across public job APIs, LLM scoring with rationales, feedback-driven ranking — and a privacy-first architecture with no account, no server-side profile and provider keys held in a Cloudflare Worker. Ships in public with an agentic engineering workflow: custom architect, reviewer, security, documentation and release agents.',
-    stack: 'TypeScript, React, Node.js, Cloudflare Workers, multi-agent workflows',
+    body: 'Building a local-first AI job-search product: it turns a CV into a planned search and an explainable, ranked shortlist, with candidate data kept in the browser. I designed the AI pipeline end to end — profile extraction, search planning, company discovery across public job APIs, LLM scoring with rationales, feedback-driven ranking — and a privacy-first architecture with no account, no server-side profile, browser-local storage (SQLite/OPFS + IndexedDB) and provider keys held in a Cloudflare Worker. Ships in public with an agentic engineering workflow: custom architect, reviewer, security, documentation, release and production agents; currently focused on the Israeli market as an early-stage product.',
+    stack: 'TypeScript, React, Node.js, Cloudflare Workers, SQLite/OPFS, multi-agent workflows',
   },
   {
     id: 'cardo',
@@ -24,7 +24,7 @@ export const FEATURED_ROLES: readonly Role[] = [
     title: 'Software Engineering Manager',
     company: 'Cardo Systems',
     companyUrl: 'https://www.cardosystems.com',
-    body: 'Managed multidisciplinary teams of 20 engineers across software development, QA and project management. Led an AI-driven engineering transformation — agentic development workflows, custom AI agents, reusable skills and context-aware rules — while owning engineering strategy, architecture and end-to-end delivery.',
+    body: 'Managed multidisciplinary teams of 20 engineers across software development, QA and project management. Led an AI-driven engineering transformation — agentic development workflows, custom AI agents, reusable skills and context-aware rules — established engineering best practices across AI-assisted development, DevOps and automation, and owned engineering strategy, architecture and end-to-end delivery.',
     stack: 'Engineering management, AI adoption, delivery and release',
   },
   {
@@ -33,7 +33,7 @@ export const FEATURED_ROLES: readonly Role[] = [
     title: 'Head of Client-Side Engineering',
     company: 'Velocity Career Labs',
     companyUrl: 'https://velocitycareerlabs.com',
-    body: 'Led a team of 5 across mobile, frontend and backend while staying hands-on on architecture and cross-platform development for products serving hundreds of thousands of users. Drove AI adoption across the software development lifecycle and delivered the Velocity Career Wallet (iOS and Android), VerifyMyCreds.com and the Velocity Network Registrar on Kotlin Multiplatform, native and React Native.',
+    body: 'Led a multidisciplinary team of 5 engineers across mobile, frontend and backend while staying hands-on on architecture and cross-platform development for products serving hundreds of thousands of users. Drove AI adoption across the software development lifecycle, established Clean Architecture, SOLID and TDD practices, and delivered the Velocity Career Wallet (iOS and Android), VerifyMyCreds.com and the Velocity Network Registrar on Kotlin Multiplatform, native and React Native.',
     stack: 'Kotlin Multiplatform, Android, iOS, React Native, Node.js',
   },
   {
@@ -52,14 +52,14 @@ export const EARLIER_ROLES: readonly Role[] = [
     period: 'May 2016 – Aug 2019',
     title: 'Software Team Lead, Ad Infrastructure',
     company: 'Artimedia',
-    body: 'Led B2B video advertising infrastructure across Android, iOS, tvOS, Fire TV and web: dynamic ad insertion, VAST/VPAID and playback optimization. The SDKs shipped in Mako, Walla, Arutz 12+, Reshet 13, HOT Play, NEXT TV, Globes and Israel Hayom.',
+    body: 'Led a multidisciplinary team of 2 engineers building B2B video advertising infrastructure across Android, iOS, tvOS, Fire TV and web: dynamic ad insertion, VAST/VPAID, ad tracking and playback optimization. The reusable SDKs shipped in Mako, Walla, Arutz 12+, Reshet 13, HOT Play, NEXT TV, Globes and Israel Hayom.',
   },
   {
     id: 'exent',
     period: 'Mar 2015 – Nov 2015',
     title: 'Tech Lead (Consultant)',
     company: 'Exent',
-    body: 'Delivered customized Android storefronts and content distribution platforms for OEM partners in China — in-app purchases, application updates, billing and dynamic content.',
+    body: 'Led technical design and delivery of customized Android storefronts and content distribution platforms for OEM partners in China — in-app purchases, application updates, billing and dynamic content rendering, localized for partner requirements.',
   },
   {
     id: 'pelephone',

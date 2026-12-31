@@ -70,6 +70,7 @@ export const TOOLKIT: readonly ToolkitGroup[] = [
     term: 'AI development tools',
     items: 'Claude Code, OpenCode, GitHub Copilot, Cursor, Codex, Antigravity',
   },
-  {term: 'Data', items: 'MongoDB, MySQL, SQLite, Firestore'},
+  {term: 'Databases', items: 'MongoDB, MySQL, SQLite, Firestore'},
   {term: 'DevOps and build', items: 'GitHub Actions, Docker, CI/CD, Gradle'},
+  {term: 'Management and collaboration', items: 'Jira, Confluence, Azure DevOps'},
 ];
