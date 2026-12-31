@@ -30,21 +30,6 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
-    id: 'appspot',
-    title: 'AppSpot',
-    meta: 'Google Play',
-    href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
-    summary:
-      'An Android app manager and launcher: shows every installed app with fast search and one-tap launch, rates each app Safe, Low, Medium or High risk from its permission combinations, and includes APK extraction, sharing and post-uninstall cleanup.',
-    stack: 'Android',
-    links: [
-      {
-        label: 'Google Play',
-        href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
-      },
-    ],
-  },
-  {
     id: 'vcl-wallet-sdks',
     title: 'VCL Wallet SDKs',
     meta: 'Open source',
@@ -75,6 +60,21 @@ export const PROJECTS: readonly Project[] = [
       {
         label: 'Musix on App Store',
         href: 'https://itunes.apple.com/il/app/musix/id353765128?mt=8',
+      },
+    ],
+  },
+  {
+    id: 'appspot',
+    title: 'AppSpot',
+    meta: 'Google Play',
+    href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
+    summary:
+      'An Android app manager and launcher: shows every installed app with fast search and one-tap launch, rates each app Safe, Low, Medium or High risk from its permission combinations, and includes APK extraction, sharing and post-uninstall cleanup.',
+    stack: 'Android',
+    links: [
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
       },
     ],
   },
