@@ -21,7 +21,7 @@
 .name {
   grid-area: name;
   color: var(--color-ink);
-  font-size: clamp(2.1rem, 7.45vw, 5.8rem);
+  font-size: clamp(2.1rem, 7.35vw, 5.8rem);
   font-weight: 780;
   line-height: 0.95;
   letter-spacing: -0.045em;
