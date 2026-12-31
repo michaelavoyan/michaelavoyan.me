@@ -19,7 +19,7 @@ const browser = await puppeteer.launch({
 const report = {overflow: [], nameOverflow: [], consoleErrors: [], axe: [], print: [], links: []};
 
 // 1. Overflow + console errors at several widths.
-for (const width of [320, 390, 768, 1024, 1440]) {
+for (const width of [320, 390, 768, 901, 1000, 1024, 1440]) {
   const page = await browser.newPage();
   await page.setViewport({width, height: 900, deviceScaleFactor: 1});
   const errors = [];
