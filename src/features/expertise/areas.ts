@@ -43,9 +43,9 @@ export const EXPERTISE: readonly ExpertiseArea[] = [
     id: 'exp-lead',
     title: 'Engineering leadership and delivery',
     summary:
-      'Teams of 5 to 20, standards that stick, and delivery that holds. Org design, hiring, technical strategy, and the release discipline that keeps a roadmap honest.',
+      'Teams of 2 to 20, standards that stick, and delivery that holds. Org design, hiring, technical strategy, and the release discipline that keeps a roadmap honest.',
     bullets: [
-      'Team design for 5–20 engineers',
+      'Team design for 2–20 engineers',
       'Clean Architecture, SOLID and TDD standards',
       'Hiring, mentoring and technical career paths',
       'Technical strategy and architecture ownership',

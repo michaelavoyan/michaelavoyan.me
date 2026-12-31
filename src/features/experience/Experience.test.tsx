@@ -8,6 +8,11 @@ describe('Experience', () => {
     render(<Experience />);
 
     expect(screen.getByRole('heading', {level: 2, name: 'Experience'})).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Twenty years across mobile, frontend and backend, from feature phones to AI agents.',
+      ),
+    ).toBeInTheDocument();
     expect(screen.getAllByRole('article')).toHaveLength(
       FEATURED_ROLES.length + EARLIER_ROLES.length,
     );

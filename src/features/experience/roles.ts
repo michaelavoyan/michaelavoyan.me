@@ -15,7 +15,7 @@ export const FEATURED_ROLES: readonly Role[] = [
     title: 'Founder & AI Architect',
     company: 'JobJade',
     companyUrl: 'https://jobjade.com',
-    body: 'Building a local-first AI job-search product: it turns a CV into a planned search and an explainable, ranked shortlist, with candidate data kept in the browser. I designed the AI pipeline end to end — profile extraction, search planning, company discovery across public job APIs, LLM scoring with rationales, feedback-driven ranking — and a privacy-first architecture with no account, no server-side profile, browser-local storage (SQLite/OPFS + IndexedDB) and provider keys held in a Cloudflare Worker. Ships in public with an agentic engineering workflow: custom architect, reviewer, security, documentation, release and production agents; currently focused on the Israeli market as an early-stage product.',
+    body: 'Building a local-first AI job-search product: it turns a CV into a planned search and an explainable, ranked shortlist, with candidate data kept in the browser. I designed the AI pipeline end to end — profile extraction, search planning, company discovery across public job APIs, enrichment, LLM scoring with rationales, feedback-driven ranking — and a privacy-first architecture with no account, no server-side profile, no tracking cookies, browser-local storage (SQLite/OPFS + IndexedDB) and provider keys held in a Cloudflare Worker. Ships in public with an agentic engineering workflow: custom architect and code-reviewer, security, documentation, release and production agents, persisted review loops, strict agent permissions and automated CI/deploy gates; currently focused on the Israeli market as an early-stage product.',
     stack: 'TypeScript, React, Node.js, Cloudflare Workers, SQLite/OPFS, multi-agent workflows',
   },
   {
@@ -24,7 +24,7 @@ export const FEATURED_ROLES: readonly Role[] = [
     title: 'Software Engineering Manager',
     company: 'Cardo Systems',
     companyUrl: 'https://www.cardosystems.com',
-    body: 'Managed multidisciplinary teams of 20 engineers across software development, QA and project management. Led an AI-driven engineering transformation — agentic development workflows, custom AI agents, reusable skills and context-aware rules — established engineering best practices across AI-assisted development, DevOps and automation, and owned engineering strategy, architecture and end-to-end delivery.',
+    body: 'Managed multidisciplinary teams of 20 engineers across software development, QA and project management. Led an AI-driven engineering transformation — agentic development workflows, custom AI agents, reusable skills and context-aware rules — while owning engineering strategy, architecture, end-to-end delivery and release management. Established engineering best practices across AI-assisted development, DevOps and automation.',
     stack: 'Engineering management, AI adoption, delivery and release',
   },
   {
