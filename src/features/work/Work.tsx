@@ -5,13 +5,9 @@ import {PROJECTS, type Project} from './projects';
 import styles from './Work.module.css';
 import {cx} from '../../components/cx';
 
-const COMPACT_PROJECT_IDS: ReadonlySet<string> = new Set(['appspot']);
-
 function ProjectEntry({project}: {project: Project}) {
-  const isCompact = COMPACT_PROJECT_IDS.has(project.id);
-
   return (
-    <article className={cx(styles.project, isCompact && styles.projectCompact)}>
+    <article className={styles.project}>
       <div className={styles.projectHead}>
         <h3>
           <ExternalLink href={project.href}>{project.title}</ExternalLink>

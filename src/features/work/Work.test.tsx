@@ -33,11 +33,22 @@ describe('Work', () => {
       'href',
       'https://play.google.com/store/apps/details?id=com.ma.appspot',
     );
+    expect(screen.getByRole('link', {name: 'Musix on Google Play'})).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?id=il.co.pelephone.musix.UI&hl=en',
+    );
+    expect(screen.getByRole('link', {name: 'Musix on App Store'})).toHaveAttribute(
+      'href',
+      'https://itunes.apple.com/il/app/musix/id353765128?mt=8',
+    );
   });
 
-  it('shows AppSpot instead of ImageLoader', () => {
+  it('lists selected work in order: JobJade, AppSpot, VCL Wallet SDKs, Pelephone Applications', () => {
     render(<Work />);
-    expect(screen.getByRole('heading', {level: 3, name: 'AppSpot'})).toBeInTheDocument();
+    const titles = screen
+      .getAllByRole('heading', {level: 3})
+      .map((heading) => heading.textContent.trim());
+    expect(titles).toEqual(['JobJade', 'AppSpot', 'VCL Wallet SDKs', 'Pelephone Applications']);
     expect(screen.queryByText('ImageLoader')).not.toBeInTheDocument();
   });
 });
