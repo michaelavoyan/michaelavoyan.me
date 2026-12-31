@@ -5,7 +5,7 @@ import {PROJECTS, type Project} from './projects';
 import styles from './Work.module.css';
 import {cx} from '../../components/cx';
 
-const COMPACT_PROJECT_IDS: ReadonlySet<string> = new Set(['imageloader']);
+const COMPACT_PROJECT_IDS: ReadonlySet<string> = new Set(['appspot']);
 
 function ProjectEntry({project}: {project: Project}) {
   const isCompact = COMPACT_PROJECT_IDS.has(project.id);

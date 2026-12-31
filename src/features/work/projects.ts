@@ -45,12 +45,18 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
-    id: 'imageloader',
-    title: 'ImageLoader',
-    meta: 'Open source',
-    href: 'https://github.com/michaelavoyan/ImageLoader',
+    id: 'appspot',
+    title: 'AppSpot',
+    meta: 'Google Play',
+    href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
     summary:
-      'An Android image-loading library built to be read as much as used: Clean Architecture layers, LRU memory cache, async loading and unit tests with Mockito and Robolectric.',
-    links: [{label: 'View on GitHub', href: 'https://github.com/michaelavoyan/ImageLoader'}],
+      'An Android app manager and launcher: shows every installed app with fast search and one-tap launch, rates each app Safe, Low, Medium or High risk from its permission combinations, and includes APK extraction, sharing and post-uninstall cleanup.',
+    stack: 'Android',
+    links: [
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
+      },
+    ],
   },
 ];
