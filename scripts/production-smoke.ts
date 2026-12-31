@@ -14,6 +14,7 @@ import puppeteer from 'puppeteer-core';
 import {
   CANONICAL_ORIGIN,
   CheckLog,
+  cssAssetKind,
   htmlProblems,
   listLocalHtmlAssets,
   resolveChromePath,
@@ -115,26 +116,33 @@ await check('html assets', async () => {
   return `${String(assets.length)} assets ok`;
 });
 
-await check('css fonts', async () => {
+await check('css assets', async () => {
   const cssPaths = listLocalHtmlAssets(rootHtml).filter((path) => path.endsWith('.css'));
   expect(cssPaths.length >= 1, 'no stylesheet found');
   const failures: string[] = [];
   let count = 0;
+  let fonts = 0;
   for (const cssPath of cssPaths) {
     const css = await (await get(cssPath)).text();
     for (const match of css.matchAll(/url\((['"]?)(\/[^'")]+)\1\)/g)) {
-      const font = match[2];
-      if (font === undefined) continue;
+      const asset = match[2];
+      if (asset === undefined) continue;
       count += 1;
-      const res = await get(font);
-      if (res.status !== 200) failures.push(`${font} status ${String(res.status)}`);
+      const res = await get(asset);
+      if (res.status !== 200) failures.push(`${asset} status ${String(res.status)}`);
       const type = res.headers.get('content-type') ?? '';
-      if (!type.startsWith('font/')) failures.push(`${font} content-type ${type || 'missing'}`);
+      const kind = cssAssetKind(asset);
+      if (kind === 'font') {
+        fonts += 1;
+        if (!type.startsWith('font/')) failures.push(`${asset} content-type ${type || 'missing'}`);
+      } else if (kind === 'image') {
+        if (!type.startsWith('image/')) failures.push(`${asset} content-type ${type || 'missing'}`);
+      }
     }
   }
-  expect(count >= 2, `only ${String(count)} css assets found`);
+  expect(fonts >= 2, `only ${String(fonts)} css font assets found`);
   expect(failures.length === 0, failures.join('; '));
-  return `${String(count)} font assets ok`;
+  return `${String(count)} css assets ok (${String(fonts)} fonts)`;
 });
 
 await check('resume', async () => {
