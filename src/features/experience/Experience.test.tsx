@@ -45,11 +45,33 @@ describe('Experience', () => {
     );
 
     const artimedia = screen.getByRole('heading', {
-      level: 4,
+      level: 3,
       name: /Software Team Lead, Ad Infrastructure/,
     });
     expect(within(artimedia).getByText('Artimedia')).toBeInTheDocument();
     expect(within(artimedia).queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('places Artimedia with the featured roles and starts earlier roles at Exent', () => {
+    render(<Experience />);
+
+    const earlierHeading = screen.getByRole('heading', {level: 3, name: 'Earlier roles'});
+    const artimedia = screen.getByRole('heading', {
+      level: 3,
+      name: /Software Team Lead, Ad Infrastructure/,
+    });
+    const exent = screen.getByRole('heading', {level: 4, name: /Tech Lead \(Consultant\)/});
+    const featured = screen
+      .getAllByRole('article')
+      .filter((article) => article.contains(artimedia));
+
+    expect(featured).toHaveLength(1);
+    expect(
+      artimedia.compareDocumentPosition(earlierHeading) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      exent.compareDocumentPosition(earlierHeading) & Node.DOCUMENT_POSITION_PRECEDING,
+    ).toBeTruthy();
   });
 
   it('offers the full CV as a PDF', () => {
