@@ -24,7 +24,7 @@ npm run dev
 
 | Command                       | What it does                                                              |
 | ----------------------------- | ------------------------------------------------------------------------- |
-| `npm run verify`              | CI gate: typecheck, lint, format:check, check:agents, tests, build        |
+| `npm run verify`              | full gate: typecheck, lint, format:check, check:agents, tests, build      |
 | `npm run build`               | typecheck + client/SSR builds + prerender to `dist/`                      |
 | `npm run preview`             | serve `dist/` on <http://localhost:3000>                                  |
 | `npm run qa`                  | browser QA (axe, overflow, console, links, print) against `:3000`         |
@@ -58,7 +58,7 @@ src/
   components/              ButtonLink, ExternalLink, SectionIntro, ErrorBoundary, cx
   features/                hero, experience, expertise, work, writing, about, contact, site
   styles/                  tokens.css, base.css, layout.module.css
-tests/                     agent-policy, orchestrator, production-check, CV-sync specs
+tests/                     agent-policy, orchestrator, production-check, CV-sync, www-redirect specs
 scripts/                   prerender, deploy, qa, health-check, production-smoke, agents, assets, OG
 cloudflare/www-redirect/   www -> apex Worker (index.js + wrangler.jsonc)
 docs/                      RELEASE, SECRETS, DECISIONS, AGENTIC_FLOW, releases/
@@ -68,9 +68,9 @@ docs/                      RELEASE, SECRETS, DECISIONS, AGENTIC_FLOW, releases/
 ## Deploy
 
 - **Site**: `npm run deploy` (needs `npx wrangler login` with Pages edit). Only `dist/` ships;
-  source, scripts and docs never deploy. CI (`.github/workflows/ci.yml`) runs `verify` on PRs and
+  source, scripts and docs never deploy. CI (`.github/workflows/ci.yml`) runs the same checks as `npm run verify` on PRs and
   `main`; it does not deploy.
-- **Releases**: tags `vX.Y.Z` on `main` with notes in `docs/releases/vX.Y.Z.md`. On a tag,
+- **Releases**: bump `package.json` and add `docs/releases/vX.Y.Z.md`, then tag `vX.Y.Z` on `main`. On a tag,
   `release.yml` publishes the notes and `deploy.yml` verifies, deploys and health-checks using
   repository secrets `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`; `monitor.yml` health-checks
   production every 6 hours. No secrets live in the repo. See [`docs/RELEASE.md`](./docs/RELEASE.md).
@@ -81,8 +81,9 @@ docs/                      RELEASE, SECRETS, DECISIONS, AGENTIC_FLOW, releases/
 
 ## Content
 
-- **CV**: `public/files/michael-avoyan-resume.pdf` is the current CV and the source of truth for
-  every claim. `SITE.resume` carries `?v=<hash>` (`CV_VERSION` = first 8 hex chars of the PDF
+- **CV**: `public/files/michael-avoyan-resume.pdf` is the checked-in copy of the current CV;
+  `~/Documents/Michael_Avoyan_CV.pdf` is the source of truth for every claim (see `AGENTS.md`).
+  `SITE.resume` carries `?v=<hash>` (`CV_VERSION` = first 8 hex chars of the PDF
   sha256, enforced by `tests/cv-sync.test.ts`), so replacing the CV bypasses the Pages browser
   cache. When the CV changes, copy the PDF and update every site surface in the same PR (see
   [`AGENTS.md`](./AGENTS.md)).
