@@ -1,7 +1,7 @@
 {
   "name": "michaelavoyan-me",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "description": "Personal site for Michael Avoyan \u2014 Vite + React 19 + strict TypeScript, prerendered to static HTML for Cloudflare Pages.",
   "type": "module",
