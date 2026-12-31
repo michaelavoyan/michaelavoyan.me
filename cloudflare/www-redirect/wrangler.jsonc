@@ -1,7 +1,9 @@
 {
   "name": "michaelavoyan-www-redirect",
+  "account_id": "51aafa35dd3828d0e06f38fa9662e51c",
   "main": "index.js",
   "compatibility_date": "2026-12-31",
+  "workers_dev": false,
   "routes": [
     {
       "pattern": "www.michaelavoyan.me/*",

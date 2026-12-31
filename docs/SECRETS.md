@@ -61,10 +61,11 @@ project `michaelavoyan-me` serves the apex custom domain `michaelavoyan.me`.
 `michaelavoyan-www-redirect`, source in `cloudflare/www-redirect/`) that returns
 a 301 to `https://michaelavoyan.me/` preserving path and query; redeploy it with
 `npm run deploy:www-redirect` using a Wrangler login with Workers Scripts/Routes
-edit (the local OAuth login used for this has `workers (write)`,
+edit. On the machine that set this up, `npx wrangler whoami` reported
 `workers_scripts (write)`, `workers_routes (write)`, `pages (write)` and
-`zone (read)`; check with `npx wrangler whoami`). No Cloudflare Redirect Rule is
-used. DNS records need Cloudflare dashboard access or a token with Zone → DNS →
+`zone (read)` — no DNS or Rulesets edit scope. The Worker config pins
+`account_id`, sets `workers_dev: false` (route only), and is deployed manually;
+tag deploys cover the static site only. No Cloudflare Redirect Rule is used. DNS records need Cloudflare dashboard access or a token with Zone → DNS →
 Edit. `scripts/health-check.ts` and `scripts/production-smoke.ts` verify the
 resulting public behaviour, including the `www` 301.
 

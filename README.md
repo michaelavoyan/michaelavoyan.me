@@ -123,8 +123,10 @@ apex CNAME is flattened to Cloudflare A/AAAA records). The Pages project serves 
 `www.michaelavoyan.me/*` → Worker `michaelavoyan-www-redirect`, which returns a 301 to
 `https://michaelavoyan.me/` preserving path and query. The Worker source lives in
 [`cloudflare/www-redirect/`](./cloudflare/www-redirect); redeploy it with
-`npm run deploy:www-redirect` (Wrangler login with Workers Scripts/Routes edit). No Cloudflare
-Redirect Rule is needed, and `npm run test:production` asserts the 301.
+`npm run deploy:www-redirect` (Wrangler login with Workers Scripts/Routes edit; the config pins the
+account and disables the workers.dev host). No Cloudflare Redirect Rule is needed, and
+`npm run test:production` asserts the 301 with path and query preserved. Tag deploys cover the
+static site only; deploy the Worker manually when it changes.
 
 ## Design notes
 
