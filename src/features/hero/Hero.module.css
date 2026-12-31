@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   grid-template-areas:
-    'name name'
+    'name portrait'
     'lead portrait'
     'body portrait';
   column-gap: clamp(32px, 6vw, 88px);
@@ -21,7 +21,7 @@
 .name {
   grid-area: name;
   color: var(--color-ink);
-  font-size: clamp(2.1rem, 12.9vw, 10.75rem);
+  font-size: clamp(2.1rem, 7.45vw, 5.8rem);
   font-weight: 780;
   line-height: 0.95;
   letter-spacing: -0.045em;
@@ -122,7 +122,7 @@
   grid-area: portrait;
   position: relative;
   justify-self: end;
-  align-self: center;
+  align-self: start;
   width: min(100%, 420px);
   margin: 0;
 }
@@ -266,6 +266,10 @@
       'body'
       'portrait';
     row-gap: var(--space-6);
+  }
+
+  .name {
+    font-size: clamp(2.1rem, 12.9vw, 10.75rem);
   }
 
   .portrait {
