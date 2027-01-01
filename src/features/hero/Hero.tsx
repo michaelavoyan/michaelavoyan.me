@@ -16,6 +16,24 @@ export function Hero() {
             <span className={styles.nameDot} aria-hidden="true" />
           </h1>
 
+          <figure className={styles.portrait}>
+            <picture>
+              <source
+                type="image/webp"
+                srcSet="/assets/portrait-520.webp 520w, /assets/portrait-860.webp 860w"
+                sizes="(max-width: 900px) 280px, 420px"
+              />
+              <img
+                src="/assets/portrait-860.jpg"
+                alt="Michael Avoyan"
+                width="900"
+                height="900"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+
           <div className={styles.lead}>
             <p className={styles.role}>
               Hands-On Engineering Manager
@@ -52,24 +70,6 @@ export function Hero() {
               Labs, REDspace, Pelephone
             </p>
           </div>
-
-          <figure className={styles.portrait}>
-            <picture>
-              <source
-                type="image/webp"
-                srcSet="/assets/portrait-520.webp 520w, /assets/portrait-860.webp 860w"
-                sizes="(max-width: 900px) 280px, 420px"
-              />
-              <img
-                src="/assets/portrait-860.jpg"
-                alt="Michael Avoyan"
-                width="900"
-                height="900"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
-          </figure>
         </div>
       </section>
 

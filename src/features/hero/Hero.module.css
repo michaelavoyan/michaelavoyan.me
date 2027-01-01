@@ -262,9 +262,9 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'name'
+      'portrait'
       'lead'
-      'body'
-      'portrait';
+      'body';
     row-gap: var(--space-6);
   }
 

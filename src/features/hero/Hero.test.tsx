@@ -47,6 +47,15 @@ describe('Hero', () => {
     );
   });
 
+  it('places the portrait right after the name and before the role in document order', () => {
+    render(<Hero />);
+    const name = screen.getByRole('heading', {level: 1, name: 'Michael Avoyan'});
+    const portrait = screen.getByRole('img', {name: 'Michael Avoyan'});
+    const role = screen.getByText('Hands-On Engineering Manager');
+    expect(name.compareDocumentPosition(portrait) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(portrait.compareDocumentPosition(role) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('lists the at-a-glance stats', () => {
     render(<Hero />);
     const stats = screen.getByRole('list', {name: 'At a glance'});
