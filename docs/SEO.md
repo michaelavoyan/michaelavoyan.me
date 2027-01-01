@@ -4,8 +4,8 @@ Search and social discovery are implemented in the static HTML and checked in pr
 
 ## What is in place
 
-- **Title and description**: `index.html` has a unique title and meta description; `ProfilePage`
-  shares the description.
+- **Title and description**: `index.html` has a unique title and a meta description kept within
+  SERP length (120–160 characters); `ProfilePage` shares the description.
 - **Canonical**: `https://michaelavoyan.me/`; `www` 301s to the apex and HTTP 301s to HTTPS.
 - **Indexing**: `meta robots` `index, follow, max-image-preview:large, max-snippet:-1`;
   `robots.txt` allows all crawlers (including AI crawlers) and points to `/sitemap.xml`.
@@ -13,7 +13,10 @@ Search and social discovery are implemented in the static HTML and checked in pr
   type, dimensions and alt) and Twitter `summary_large_image` with image alt.
 - **Structured data**: JSON-LD `@graph` with `Person` (role, email, location, employer,
   education, skills, languages, `sameAs` profiles), `Organization` (JobJade), `ProfilePage`
-  and `WebSite`; `htmlProblems` parses the JSON-LD and checks all four types are present.
+  (description, `dateModified`, `keywords`, `hasPart`), `WebSite`, and an `ItemList` of the 10
+  Medium `Article` entries (headline, URL, `datePublished`, author link); `htmlProblems` parses
+  the JSON-LD and checks the core types are present, and `tests/seo-structure.test.ts` keeps the
+  article list in sync with `src/features/writing/posts.ts`.
 - **Sitemap**: `public/sitemap.xml` lists the homepage with `lastmod` and the Open Graph image
   (`image:image`). Update `lastmod` when visible content changes.
 - **404**: `public/404.html` is `noindex`; the home page is the only indexed URL.
@@ -31,8 +34,10 @@ Search and social discovery are implemented in the static HTML and checked in pr
 
 1. Keep the CV, JSON-LD facts, title/description and OG copy in sync (see the CV-sync rule in
    `AGENTS.md`).
-2. Bump `<lastmod>` in `public/sitemap.xml` when the page content changes.
-3. Run `npm run verify`, deploy and run `npm run test:production`; then use Search Console
+2. When a Medium post is added to `posts.ts`, regenerate the `ItemList` articles in `index.html`
+   (the test fails until they match) and update `ProfilePage.dateModified`.
+3. Bump `<lastmod>` in `public/sitemap.xml` when the page content changes.
+4. Run `npm run verify`, deploy and run `npm run test:production`; then use Search Console
    **URL Inspection** to request indexing if needed.
 
 ## Search Console
