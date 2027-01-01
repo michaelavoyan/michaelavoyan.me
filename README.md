@@ -100,8 +100,9 @@ docs/                      RELEASE, SECRETS, DECISIONS, AGENTIC_FLOW, releases/
   accent/link blue. Tokens use `light-dark()` in `src/styles/tokens.css`; the header toggle cycles
   System → Light → Dark (System follows `prefers-color-scheme`).
 - **Type**: self-hosted Bricolage Grotesque (display) and Instrument Sans (body), both SIL OFL.
-- **Hero**: single-line name beside the circular portrait on desktop; on mobile, name and content
-  come before the portrait. A full-width "At a glance" stats band sits directly below.
+- **Hero**: single-line name beside the circular portrait on desktop; on mobile, the portrait comes
+  directly after the name, before the role and body content. A full-width "At a glance" stats band
+  sits directly below.
 - **Motion**: one staggered hero entrance, disabled under `prefers-reduced-motion`.
 - **Print**: header, footer, skip link, hero actions, portrait and proof band are hidden; the work
   band prints ink-on-white.
