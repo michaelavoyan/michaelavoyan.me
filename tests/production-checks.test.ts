@@ -13,8 +13,12 @@ import {
 const HEALTHY_HTML = `<!doctype html><html><head>
 <title>Michael Avoyan — Hands-On Engineering Manager</title>
 <link rel="canonical" href="https://michaelavoyan.me/" />
+<meta name="description" content="Michael Avoyan is a hands-on engineering manager with 20 years of engineering and 10 years of leadership." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:title" content="Michael Avoyan" />
 <meta property="og:image" content="https://michaelavoyan.me/assets/og-image.jpg" />
-<script type="application/ld+json">{"@type": "Person"}</script>
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@graph": [{"@type": "Person"}, {"@type": "Organization"}, {"@type": "ProfilePage"}, {"@type": "WebSite"}]}</script>
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div id="root"><main id="main"><h1 id="hero-title">Michael Avoyan</h1>
@@ -34,6 +38,18 @@ describe('htmlProblems', () => {
       htmlProblems(HEALTHY_HTML.replace('https://michaelavoyan.me/"', 'https://example.com/"')),
     ).toContain('canonical');
     expect(htmlProblems(HEALTHY_HTML.replace('og-image.jpg', 'other.jpg'))).toContain('og image');
+    expect(htmlProblems(HEALTHY_HTML.replace(/<meta name="description"[^>]*>/, ''))).toContain(
+      'description',
+    );
+    expect(htmlProblems(HEALTHY_HTML.replace(/<meta name="robots"[^>]*>/, ''))).toContain(
+      'robots meta',
+    );
+    expect(htmlProblems(HEALTHY_HTML.replace(/<meta property="og:title"[^>]*>/, ''))).toContain(
+      'og title',
+    );
+    expect(htmlProblems(HEALTHY_HTML.replace(/<meta name="twitter:card"[^>]*>/, ''))).toContain(
+      'twitter card',
+    );
     expect(
       htmlProblems(
         HEALTHY_HTML.replace('<h1 id="hero-title">', '<h1>one</h1><h1 id="hero-title">'),
@@ -47,6 +63,9 @@ describe('htmlProblems', () => {
     );
     expect(htmlProblems(HEALTHY_HTML.replace('"@type": "Person"', '"@type": "Thing"'))).toContain(
       'JSON-LD Person',
+    );
+    expect(htmlProblems(HEALTHY_HTML.replace('"@type": "WebSite"', '"@type": "Thing"'))).toContain(
+      'JSON-LD WebSite',
     );
     expect(
       htmlProblems(HEALTHY_HTML.replace(/<div id="root">[\s\S]*?<\/div>/, '<div id="root"></div>')),

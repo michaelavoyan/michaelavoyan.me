@@ -108,7 +108,10 @@ scripts/                   dev-only tooling: qa, prerender, og render, asset gen
   notes (`docs/releases/vX.Y.Z.md`) describe past tag trees and are not rewritten. Run `npm run verify`, `npm run qa`, and `npm run og` when metrics or the role line
   change.
 - Canonical/OG/JSON-LD, `robots.txt`, `sitemap.xml` and the OG template use `https://michaelavoyan.me/`;
-  the self-contained `404.html` links home to `/`.
+  the self-contained `404.html` links home to `/`. Keep the SEO surfaces in sync (title,
+  description, Open Graph/Twitter, JSON-LD Person/Organization/ProfilePage/WebSite, sitemap
+  `lastmod` + image entry) and extend `htmlProblems` when adding a new required SEO tag; details
+  in [`docs/SEO.md`](./docs/SEO.md).
 
 ## Testing and tooling
 
