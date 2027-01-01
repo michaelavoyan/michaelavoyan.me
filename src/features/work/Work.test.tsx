@@ -49,7 +49,7 @@ describe('Work', () => {
       'href',
       'https://github.com/velocitycareerlabs/vcl-react-native',
     );
-    expect(screen.getByRole('link', {name: 'Node.js'})).toHaveAttribute(
+    expect(screen.getByRole('link', {name: 'Node.js SDK (Linux Foundation)'})).toHaveAttribute(
       'href',
       'https://github.com/LFDT-Verii/core/tree/main/packages/vnf-wallet-sdk-nodejs',
     );
