@@ -82,6 +82,11 @@ describe('htmlProblems', () => {
       ),
     ).toContain('JSON-LD JSON');
     expect(
+      htmlProblems(
+        HEALTHY_HTML.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ''),
+      ),
+    ).toContain('JSON-LD script');
+    expect(
       htmlProblems(HEALTHY_HTML.replace(/<div id="root">[\s\S]*?<\/div>/, '<div id="root"></div>')),
     ).toContain('prerendered root');
   });

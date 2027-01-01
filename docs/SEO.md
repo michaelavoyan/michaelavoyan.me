@@ -23,8 +23,9 @@ Search and social discovery are implemented in the static HTML and checked in pr
   `google-site-verification` meta tag in `index.html`.
 - **Guards**: `scripts/production-checks.ts` (`htmlProblems`) fails `npm run test:production`
   when title, canonical, description, robots meta, OG title/image, Twitter card, `h1`, section
-  ids, skip link, `Person`/`Organization`/`ProfilePage`/`WebSite` JSON-LD, valid JSON-LD JSON or
-  the prerendered root are missing. `tests/production-checks.test.ts` covers each failure.
+  ids, skip link, the JSON-LD script, any of the `Person`/`Organization`/`ProfilePage`/`WebSite`
+  types, valid JSON-LD or the prerendered root are missing. `tests/production-checks.test.ts`
+  covers each failure category (including missing script and invalid JSON).
 
 ## After content changes
 

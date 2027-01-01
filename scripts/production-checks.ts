@@ -120,18 +120,23 @@ export function htmlProblems(html: string): string[] {
   } else {
     const types = new Set<string>();
     let parsed = true;
+    const collectTypes = (value: unknown): void => {
+      if (Array.isArray(value)) {
+        for (const item of value) collectTypes(item);
+        return;
+      }
+      if (typeof value !== 'object' || value === null) return;
+      const node = value as {'@type'?: unknown; '@graph'?: unknown};
+      const type = node['@type'];
+      if (typeof type === 'string') types.add(type);
+      if (Array.isArray(type)) {
+        for (const item of type) if (typeof item === 'string') types.add(item);
+      }
+      if (node['@graph'] !== undefined) collectTypes(node['@graph']);
+    };
     for (const script of ldScripts) {
       try {
-        const data: unknown = JSON.parse(script);
-        const graph = (data as {'@graph'?: unknown})['@graph'];
-        const nodes = Array.isArray(graph) ? graph : [data];
-        for (const node of nodes) {
-          const type = (node as {'@type'?: unknown})['@type'];
-          if (typeof type === 'string') types.add(type);
-          if (Array.isArray(type)) {
-            for (const item of type) if (typeof item === 'string') types.add(item);
-          }
-        }
+        collectTypes(JSON.parse(script));
       } catch {
         parsed = false;
       }
