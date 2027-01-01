@@ -36,7 +36,8 @@ export function About() {
               <strong>Platforms and SDKs.</strong> I started in software development in 2007 and
               never really left: Android, iOS, tvOS, Fire TV and web SDKs; video advertising and
               playback with VAST/VPAID, DRM and adaptive streaming; a verifiable-credential wallet
-              on Kotlin Multiplatform. SDK work teaches a specific discipline — your
+              on Kotlin Multiplatform, with the SDKs submitted for inclusion in the Linux Foundation
+              Decentralized Trust (LFDT). SDK work teaches a specific discipline — your
               consumer&rsquo;s lifecycle and constraints are part of your design whether you plan
               for them or not.
             </p>

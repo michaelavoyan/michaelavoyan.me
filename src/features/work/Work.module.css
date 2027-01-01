@@ -88,6 +88,10 @@
   line-height: 1.45;
 }
 
+.stack:last-child {
+  margin-bottom: 0;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;

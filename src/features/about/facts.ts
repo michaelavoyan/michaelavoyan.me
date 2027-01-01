@@ -37,4 +37,12 @@ export const FACTS: readonly Fact[] = [
       label: 'See the full list on LinkedIn',
     },
   },
+  {
+    term: 'Recommendations',
+    description: 'Recommendations on LinkedIn',
+    link: {
+      href: SITE.links.recommendations,
+      label: 'See recommendations on LinkedIn',
+    },
+  },
 ];

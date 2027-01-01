@@ -99,12 +99,25 @@ describe('Work', () => {
     );
   });
 
-  it('lists selected work in order: JobJade, VCL Infrastructure, Pelephone Applications, AppSpot', () => {
+  it('lists all eight projects with linked and plain titles', () => {
     render(<Work />);
     const titles = screen
       .getAllByRole('heading', {level: 3})
       .map((heading) => heading.textContent.trim());
-    expect(titles).toEqual(['JobJade', 'VCL Infrastructure', 'Pelephone Applications', 'AppSpot']);
+    expect(titles).toEqual([
+      'JobJade',
+      'VCL Infrastructure',
+      'Pelephone Applications',
+      'AppSpot',
+      'REDspace Video Playback SDKs',
+      'Artimedia Ad Infrastructure',
+      'Exent Android Storefronts',
+      'ZedMobile BREW Applications',
+    ]);
     expect(screen.queryByText('ImageLoader')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', {name: 'JobJade'})).toBeInTheDocument();
+    for (const project of PROJECTS.filter((item) => item.href === undefined)) {
+      expect(screen.queryByRole('link', {name: project.title})).not.toBeInTheDocument();
+    }
   });
 });

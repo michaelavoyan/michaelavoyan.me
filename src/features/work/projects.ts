@@ -9,7 +9,7 @@ export interface Project {
   readonly id: string;
   readonly title: string;
   readonly meta: string;
-  readonly href: string;
+  readonly href?: string;
   readonly summary: string;
   readonly stack?: string;
   readonly links: readonly ProjectLink[];
@@ -22,8 +22,8 @@ export const PROJECTS: readonly Project[] = [
     meta: 'Live product · 2026',
     href: SITE.links.jobjade,
     summary:
-      'An AI job-search sidekick: add your CV and it plans the search, finds companies worth watching, scores open roles with reasons, and learns from what you apply to or skip — privately, with no account and no server-side profile.',
-    stack: 'TypeScript, React, Node.js, Cloudflare Workers, AI pipeline',
+      'Founded and built a local-first AI job-search product that turns a CV into a planned search and an explainable, ranked shortlist while storing candidate data in the browser. Designed the end-to-end AI pipeline: profile extraction, search planning, company discovery across public job APIs, enrichment, LLM scoring with rationales and feedback-driven ranking. Built the privacy-first architecture: no account, no server-side profile, no tracking cookies; browser-local storage (SQLite/OPFS + IndexedDB) and a Cloudflare Worker that keeps provider keys out of the client. Established an agentic engineering workflow with custom architect/code-reviewer, security, documentation, release and production agents; persisted review loops, strict agent permissions and automated DevOps gates. Ships in public on GitHub with TypeScript, React, Node.js and Cloudflare Workers; focused on the Israeli market as an early-stage product.',
+    stack: 'TypeScript, React, Node.js, Cloudflare Workers, SQLite/OPFS, multi-agent workflows',
     links: [
       {label: 'Visit jobjade.com', href: SITE.links.jobjade},
       {label: 'Source on GitHub', href: SITE.links.jobjadeSource},
@@ -79,7 +79,7 @@ export const PROJECTS: readonly Project[] = [
     meta: 'Consumer apps',
     href: 'https://play.google.com/store/apps/details?id=il.co.pelephone.musix.UI&hl=en',
     summary:
-      'Flagship consumer apps serving millions of active users: Musix (Android, iOS), My Pelephone (Android, iOS), Fun Dial (Android, iOS) and Pelephone Launcher (Android). Built a custom audio streaming engine with adaptive bitrate, buffering optimization and offline caching.',
+      'Led architecture and engineering delivery of flagship consumer applications across Android and iOS, serving millions of active users: Musix (Android, iOS), My Pelephone (Android, iOS), Fun Dial (Android, iOS) and Pelephone Launcher (Android). Designed and developed a custom audio streaming engine with adaptive bitrate, buffering optimization and offline caching. Introduced modular software architecture and reusable components, accelerating feature development and enabling product customization across business units; collaborated with product and marketing stakeholders to translate business requirements into technical solutions.',
     stack: 'Android, iOS, audio streaming',
     links: [
       {
@@ -126,5 +126,41 @@ export const PROJECTS: readonly Project[] = [
         href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
       },
     ],
+  },
+  {
+    id: 'redspace-video-sdks',
+    title: 'REDspace Video Playback SDKs',
+    meta: 'Video SDKs',
+    summary:
+      'Led engineering efforts in developing high-performance video playback SDKs for major entertainment brands including MTV, VH1, Comedy Central and Paramount. Designed scalable, modular software architectures supporting DRM, offline caching, adaptive streaming and analytics. Led architectural improvements and modernization of legacy codebases with Clean Architecture and SOLID principles, improving software quality and reducing critical crash rates. Delivered reusable SDK solutions powering production applications with millions of active users.',
+    stack: 'Video SDKs, DRM, adaptive streaming, offline caching, analytics',
+    links: [],
+  },
+  {
+    id: 'artimedia-ad-infrastructure',
+    title: 'Artimedia Ad Infrastructure',
+    meta: 'Ad infrastructure',
+    summary:
+      'Led a multidisciplinary team of 2 engineers, combining team leadership with hands-on architecture, technical design and development of B2B advertising infrastructure across Android, iOS, tvOS, Fire TV and web. Led development of scalable video advertising technologies including Dynamic Ad Insertion (DAI), VAST/VPAID integrations, ad tracking and playback optimization. Delivered reusable SDK products integrated into leading Israeli media platforms: Mako, Walla, Arutz 12+, Reshet 13, HOT Play, NEXT TV, Globes and Israel Hayom.',
+    stack: 'Android, iOS, tvOS, Fire TV, web, DAI, VAST/VPAID',
+    links: [],
+  },
+  {
+    id: 'exent-android-storefronts',
+    title: 'Exent Android Storefronts',
+    meta: 'Android storefronts',
+    summary:
+      'Led technical design and delivery of customized Android storefronts and content distribution platforms for OEM partners in the Chinese market, translating partner requirements into scalable, localized solutions. Designed and implemented core components for in-app purchases, application updates, billing integrations and dynamic content rendering.',
+    stack: 'Android, OEM storefronts, billing, content distribution',
+    links: [],
+  },
+  {
+    id: 'zedmobile-brew-apps',
+    title: 'ZedMobile BREW Applications',
+    meta: 'BREW apps',
+    summary:
+      'Developed and optimized BREW mobile applications using C++ and developed and maintained backend services using C# and ASP.NET.',
+    stack: 'BREW, C++, C#, ASP.NET',
+    links: [],
   },
 ];
