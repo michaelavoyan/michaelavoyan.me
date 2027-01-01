@@ -5,7 +5,8 @@ Vite + React 19 + strict TypeScript, hosted on Cloudflare Pages. Public reposito
 
 ## Stack
 
-- **UI**: React 19 function components, static data colocated by feature, no client state or effects
+- **UI**: React 19 function components, static data colocated by feature; the only client state is the
+  persisted light/dark/system theme preference (defaults to the system setting)
 - **Build**: Vite 8 client + SSR bundles, prerendered to static HTML (`scripts/prerender.mjs`)
 - **Styling**: CSS Modules over design tokens (`src/styles/tokens.css`)
 - **Tests**: Vitest + Testing Library, module-boundary guard (`src/structure.test.ts`)
@@ -94,8 +95,10 @@ docs/                      RELEASE, SECRETS, DECISIONS, AGENTIC_FLOW, releases/
 
 ## Design
 
-- **Palette**: navy `#1D4379` (deep `#12294A` for the work band and footer), paper `#F6F6F2`,
-  ink `#0F1E36`, accent `#D9491D` for the present and calls to attention.
+- **Palette**: light theme uses navy `#1D4379` (deep `#12294A` for the work band and footer),
+  paper `#F6F6F2`, ink `#0F1E36`, accent `#D9491D`; the dark theme swaps paper/ink and lifts the
+  accent/link blue. Tokens use `light-dark()` in `src/styles/tokens.css`; the header toggle cycles
+  System → Light → Dark (System follows `prefers-color-scheme`).
 - **Type**: self-hosted Bricolage Grotesque (display) and Instrument Sans (body), both SIL OFL.
 - **Hero**: single-line name beside the circular portrait on desktop; on mobile, name and content
   come before the portrait. A full-width "At a glance" stats band sits directly below.

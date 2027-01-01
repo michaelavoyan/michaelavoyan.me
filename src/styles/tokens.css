@@ -1,20 +1,24 @@
-/* Design tokens: the only source of colour, type, spacing and radius values. */
+/* Design tokens: the only source of colour, type, spacing and radius values.
+   Colours use light-dark() and resolve from the document's color-scheme:
+   system by default, or the explicit light/dark choice stored by the theme toggle. */
 
 :root {
   color-scheme: light;
 
-  --color-paper: #f6f6f2;
-  --color-paper-deep: #eceee7;
-  --color-surface: #ffffff;
-  --color-ink: #0f1e36;
-  --color-body: #2c384b;
-  --color-muted: #5a6474;
-  --color-navy: #1d4379;
+  --color-paper: light-dark(#f6f6f2, #0b1422);
+  --color-paper-deep: light-dark(#eceee7, #122036);
+  --color-surface: light-dark(#ffffff, #eef3f9);
+  --color-panel: light-dark(#ffffff, #101e32);
+  --color-ink: light-dark(#0f1e36, #f2f5f9);
+  --color-body: light-dark(#2c384b, #c6d0de);
+  --color-muted: light-dark(#5a6474, #98a7bb);
+  --color-navy: light-dark(#1d4379, #2f5fa8);
   --color-navy-deep: #12294a;
-  --color-mist: #90a5c0;
-  --color-accent: #d9491d;
-  --color-line: #dfe1d8;
-  --color-line-strong: #c7cabe;
+  --color-link: light-dark(#1d4379, #9abcff);
+  --color-mist: light-dark(#90a5c0, #8ea6c4);
+  --color-accent: light-dark(#d9491d, #f07a4f);
+  --color-line: light-dark(#dfe1d8, #263750);
+  --color-line-strong: light-dark(#c7cabe, #3a4f69);
   --color-on-dark: rgba(255, 255, 255, 0.84);
   --color-on-dark-muted: #b9c7db;
   --color-footer-text: #cbd5e4;
@@ -22,8 +26,8 @@
   --color-pill-border: rgba(255, 255, 255, 0.3);
   --color-pill-border-hover: rgba(255, 255, 255, 0.6);
   --color-pill-hover: rgba(255, 255, 255, 0.1);
-  --color-ghost-hover: rgba(15, 30, 54, 0.04);
-  --color-header-bg: rgba(246, 246, 242, 0.88);
+  --color-ghost-hover: light-dark(rgba(15, 30, 54, 0.04), rgba(255, 255, 255, 0.07));
+  --color-header-bg: light-dark(rgba(246, 246, 242, 0.88), rgba(11, 20, 34, 0.86));
 
   --font-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
   --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -57,4 +61,29 @@
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration-fast: 0.18s;
   --duration-rise: 0.65s;
+}
+
+/* Explicit choices override the system preference; with no data-theme the system wins. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* Print always uses the light tokens. */
+@media print {
+  :root,
+  :root[data-theme='dark'],
+  :root[data-theme='light'],
+  :root:not([data-theme='light']) {
+    color-scheme: light;
+  }
 }

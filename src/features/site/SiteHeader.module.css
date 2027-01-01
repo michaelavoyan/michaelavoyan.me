@@ -16,6 +16,12 @@
   height: 72px;
 }
 
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -36,7 +42,7 @@
 }
 
 .wordmark:hover {
-  color: var(--color-navy);
+  color: var(--color-link);
 }
 
 .navLinks {
@@ -57,7 +63,7 @@
 }
 
 .navLinks a:hover {
-  color: var(--color-navy);
+  color: var(--color-link);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 5px;

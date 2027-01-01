@@ -7,7 +7,10 @@ in this file.
 
 - **Site**: one prerendered page. Vite + React 19 + strict TypeScript, CSS Modules over design
   tokens, static data colocated with each feature. No runtime data fetching, no global store and
-  no effects today; every component is pure and deterministic.
+  no `useEffect` hooks; every component is pure and deterministic. The only client state is the
+  colour-theme preference (`system`/`light`/`dark`, `src/features/site/theme.ts`), defaulting to
+  the system preference via `color-scheme` + `light-dark()` tokens and persisted in localStorage;
+  `/theme.js` applies a stored explicit choice before first paint.
 - **Build**: `npm run build` runs `tsc --noEmit`, the client Vite build, the SSR build
   (`src/entry-server.tsx`) and `scripts/prerender.mjs`, which injects the rendered HTML into
   `dist/index.html`. `src/main.tsx` hydrates the prerendered root (and mounts fresh in `vite dev`).
@@ -50,8 +53,9 @@ scripts/                   dev-only tooling: qa, prerender, og render, asset gen
 ## Component and state rules
 
 - **Purity.** Never mutate props, state or module variables during render. Derive values during
-  render instead of syncing them with effects. There are no effects in this app; adding one needs a
-  concrete reason (subscription, focus management, third-party DOM) and cleanup.
+  render instead of syncing them with effects. There are no `useEffect` hooks in this app; external
+  state (such as the theme preference) uses `useSyncExternalStore` with cleanup. Adding an effect
+  needs a concrete reason (subscription, focus management, third-party DOM) and cleanup.
 - **Composition over configuration.** Prefer children/slots and small focused components over
   boolean-prop sprawl. `tone` and `variant` are single narrow unions, not flags.
 - **Colocate by feature.** Component, styles, data, types and tests live together under
