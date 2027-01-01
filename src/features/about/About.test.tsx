@@ -12,6 +12,7 @@ describe('About', () => {
       screen.getByText(/I combine technical expertise, strategic thinking and people leadership/),
     ).toBeInTheDocument();
     expect(screen.getByText(/Clean Architecture, SOLID and TDD/)).toBeInTheDocument();
+    expect(screen.getByText(/I started in software development in 2007/)).toBeInTheDocument();
   });
 
   it('renders every fact and the LinkedIn certifications link', () => {

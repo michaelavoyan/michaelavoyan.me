@@ -33,11 +33,12 @@ export function About() {
               codebase&rsquo;s conventions, and guardrails in CI so speed does not turn into rework.
             </p>
             <p>
-              <strong>Platforms and SDKs.</strong> I started in mobile in 2007 and never really
-              left: Android, iOS, tvOS, Fire TV and web SDKs; video advertising and playback with
-              VAST/VPAID, DRM and adaptive streaming; a verifiable-credential wallet on Kotlin
-              Multiplatform. SDK work teaches a specific discipline — your consumer&rsquo;s
-              lifecycle and constraints are part of your design whether you plan for them or not.
+              <strong>Platforms and SDKs.</strong> I started in software development in 2007 and
+              never really left: Android, iOS, tvOS, Fire TV and web SDKs; video advertising and
+              playback with VAST/VPAID, DRM and adaptive streaming; a verifiable-credential wallet
+              on Kotlin Multiplatform. SDK work teaches a specific discipline — your
+              consumer&rsquo;s lifecycle and constraints are part of your design whether you plan
+              for them or not.
             </p>
             <p>
               <strong>Architecture and craft.</strong> Clean Architecture, SOLID and TDD are how a
