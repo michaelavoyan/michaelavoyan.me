@@ -1,9 +1,11 @@
 import {fireEvent, render, screen, within} from '@testing-library/react';
 import {afterEach, describe, expect, it} from 'vitest';
 import {NAV_ITEMS} from '../../shared/site';
+import {applyTheme} from './theme';
 import {SiteHeader} from './SiteHeader';
 
 afterEach(() => {
+  applyTheme('system');
   localStorage.clear();
   delete document.documentElement.dataset.theme;
 });

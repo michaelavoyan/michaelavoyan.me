@@ -2,6 +2,7 @@ import {afterEach, describe, expect, it, vi} from 'vitest';
 import {
   applyTheme,
   getServerThemeSnapshot,
+  getThemeSnapshot,
   isThemePreference,
   nextThemePreference,
   readStoredTheme,
@@ -11,8 +12,10 @@ import {
 } from './theme';
 
 afterEach(() => {
+  applyTheme('system');
   localStorage.clear();
   delete document.documentElement.dataset.theme;
+  document.head.innerHTML = '';
 });
 
 describe('theme preference', () => {
@@ -66,5 +69,62 @@ describe('theme preference', () => {
     });
     expect(readStoredTheme()).toBe('system');
     getItem.mockRestore();
+  });
+
+  it('advances and applies the preference when storage writes are blocked', () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    applyTheme('system');
+
+    setThemePreference('light');
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(getThemeSnapshot()).toBe('light');
+
+    setThemePreference('dark');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(getThemeSnapshot()).toBe('dark');
+
+    setThemePreference('system');
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+    expect(getThemeSnapshot()).toBe('system');
+    setItem.mockRestore();
+  });
+
+  it('applies the stored theme on cross-tab storage events', () => {
+    applyTheme('system');
+    const listener = vi.fn();
+    const unsubscribe = subscribeTheme(listener);
+
+    localStorage.setItem('theme', 'dark');
+    window.dispatchEvent(new StorageEvent('storage', {key: 'theme', newValue: 'dark'}));
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(getThemeSnapshot()).toBe('dark');
+    expect(listener).toHaveBeenCalledTimes(1);
+
+    localStorage.removeItem('theme');
+    window.dispatchEvent(new StorageEvent('storage', {key: 'theme', newValue: null}));
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+    expect(getThemeSnapshot()).toBe('system');
+    expect(listener).toHaveBeenCalledTimes(2);
+    unsubscribe();
+  });
+
+  it('keeps the browser theme-color metas in step with an explicit choice', () => {
+    document.head.innerHTML =
+      '<meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">' +
+      '<meta name="theme-color" content="#0b1422" media="(prefers-color-scheme: dark)">';
+    const metas = Array.from(document.querySelectorAll('meta[name="theme-color"]'));
+
+    applyTheme('dark');
+    expect(metas.map((meta) => meta.getAttribute('content'))).toEqual(['#0b1422', '#0b1422']);
+    expect(metas.map((meta) => meta.getAttribute('media'))).toEqual(['all', 'all']);
+
+    applyTheme('system');
+    expect(metas.map((meta) => meta.getAttribute('content'))).toEqual(['#f6f6f2', '#0b1422']);
+    expect(metas.map((meta) => meta.getAttribute('media'))).toEqual([
+      '(prefers-color-scheme: light)',
+      '(prefers-color-scheme: dark)',
+    ]);
   });
 });

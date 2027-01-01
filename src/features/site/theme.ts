@@ -3,6 +3,12 @@ export type ThemePreference = 'system' | 'light' | 'dark';
 export const THEME_STORAGE_KEY = 'theme';
 
 const THEME_PREFERENCES: readonly ThemePreference[] = ['system', 'light', 'dark'];
+const THEME_COLORS: Record<'light' | 'dark', string> = {
+  light: '#f6f6f2',
+  dark: '#0b1422',
+};
+
+let currentPreference: ThemePreference | undefined;
 
 export function isThemePreference(value: unknown): value is ThemePreference {
   return typeof value === 'string' && (THEME_PREFERENCES as readonly string[]).includes(value);
@@ -35,36 +41,59 @@ export function readStoredTheme(): ThemePreference {
   }
 }
 
-/** Apply a preference to the document and persist explicit choices. */
-export function applyTheme(preference: ThemePreference): void {
+/** Keep the browser theme-color metas in step with an explicit choice. */
+function syncThemeColor(preference: ThemePreference): void {
+  if (typeof document === 'undefined') return;
+  const metas = Array.from(document.querySelectorAll('meta[name="theme-color"]'));
+  for (const [index, meta] of metas.entries()) {
+    if (preference === 'system') {
+      const mode = index === 0 ? 'light' : 'dark';
+      meta.setAttribute('media', `(prefers-color-scheme: ${mode})`);
+      meta.setAttribute('content', THEME_COLORS[mode]);
+    } else {
+      meta.setAttribute('media', 'all');
+      meta.setAttribute('content', THEME_COLORS[preference]);
+    }
+  }
+}
+
+/** Reflect a preference on the document (data-theme drives the CSS tokens). */
+function applyThemeToDocument(preference: ThemePreference): void {
   const root = document.documentElement;
   if (preference === 'system') {
     delete root.dataset.theme;
-    try {
-      globalThis.localStorage.removeItem(THEME_STORAGE_KEY);
-    } catch {
-      // storage unavailable: the CSS system preference still applies
-    }
-    return;
+  } else {
+    root.dataset.theme = preference;
   }
-  root.dataset.theme = preference;
+  syncThemeColor(preference);
+}
+
+/** Apply a preference to the document and persist explicit choices (best effort). */
+export function applyTheme(preference: ThemePreference): void {
+  currentPreference = preference;
+  applyThemeToDocument(preference);
   try {
-    globalThis.localStorage.setItem(THEME_STORAGE_KEY, preference);
+    if (preference === 'system') {
+      globalThis.localStorage.removeItem(THEME_STORAGE_KEY);
+    } else {
+      globalThis.localStorage.setItem(THEME_STORAGE_KEY, preference);
+    }
   } catch {
-    // storage unavailable: the choice applies for this page view only
+    // Storage unavailable: the in-memory preference still drives this page view.
   }
 }
 
 const listeners = new Set<() => void>();
 
-function notify(): void {
-  for (const listener of listeners) listener();
-}
-
 export function subscribeTheme(listener: () => void): () => void {
   listeners.add(listener);
   const onStorage = (event: StorageEvent): void => {
-    if (event.key === THEME_STORAGE_KEY || event.key === null) listener();
+    if (event.key !== THEME_STORAGE_KEY && event.key !== null) return;
+    // Another tab changed the preference: read it, apply it to this document, then re-render.
+    const next = readStoredTheme();
+    currentPreference = next;
+    applyThemeToDocument(next);
+    listener();
   };
   window.addEventListener('storage', onStorage);
   return () => {
@@ -74,7 +103,8 @@ export function subscribeTheme(listener: () => void): () => void {
 }
 
 export function getThemeSnapshot(): ThemePreference {
-  return readStoredTheme();
+  currentPreference ??= readStoredTheme();
+  return currentPreference;
 }
 
 /** The prerendered header always starts at the system preference; the client snapshot updates it. */
@@ -84,5 +114,5 @@ export function getServerThemeSnapshot(): ThemePreference {
 
 export function setThemePreference(preference: ThemePreference): void {
   applyTheme(preference);
-  notify();
+  for (const listener of listeners) listener();
 }

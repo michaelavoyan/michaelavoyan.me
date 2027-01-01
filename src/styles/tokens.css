@@ -13,7 +13,7 @@
   --color-body: light-dark(#2c384b, #c6d0de);
   --color-muted: light-dark(#5a6474, #98a7bb);
   --color-navy: light-dark(#1d4379, #2f5fa8);
-  --color-navy-deep: #12294a;
+  --color-navy-deep: light-dark(#12294a, #152c52);
   --color-link: light-dark(#1d4379, #9abcff);
   --color-mist: light-dark(#90a5c0, #8ea6c4);
   --color-accent: light-dark(#d9491d, #f07a4f);
@@ -57,7 +57,9 @@
   --gutter: clamp(20px, 4vw, 40px);
   --section-gap: clamp(72px, 9vw, 120px);
 
-  --shadow-portrait: 0 1px 0 rgba(15, 30, 54, 0.04), 0 30px 60px -36px rgba(18, 41, 74, 0.45);
+  --color-shadow-near: light-dark(rgba(15, 30, 54, 0.04), rgba(0, 0, 0, 0.5));
+  --color-shadow-far: light-dark(rgba(18, 41, 74, 0.45), rgba(0, 0, 0, 0.75));
+  --shadow-portrait: 0 1px 0 var(--color-shadow-near), 0 30px 60px -36px var(--color-shadow-far);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration-fast: 0.18s;
   --duration-rise: 0.65s;
