@@ -113,6 +113,7 @@ docs/                      RELEASE, SECRETS, DECISIONS, AGENTIC_FLOW, releases/
 - [`docs/SECRETS.md`](./docs/SECRETS.md) — secrets and domain/DNS ownership
 - [`docs/AGENTIC_FLOW.md`](./docs/AGENTIC_FLOW.md) — review workflow and subagents
 - [`docs/DECISIONS.md`](./docs/DECISIONS.md) — decision log
+- [`docs/SEO.md`](./docs/SEO.md) — SEO, structured data, sitemap and Search Console
 
 ## License
 

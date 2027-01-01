@@ -9,6 +9,7 @@
       content="Michael Avoyan is a hands-on engineering manager with 20 years of engineering and 10 years of leadership across mobile, frontend and backend. Founder of JobJade; previously Cardo Systems and Velocity Career Labs."
     />
     <link rel="canonical" href="https://michaelavoyan.me/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b1422" media="(prefers-color-scheme: dark)" />
@@ -17,6 +18,7 @@
     <meta name="google-site-verification" content="AayZWUlzdoCR1jhVbOK-hyx-G6HvcHIsxo7nLvXmKOM" />
 
     <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Michael Avoyan" />
     <meta property="og:title" content="Michael Avoyan — Hands-On Engineering Manager" />
     <meta
@@ -27,6 +29,7 @@
     <meta property="og:image" content="https://michaelavoyan.me/assets/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:alt" content="Michael Avoyan — Hands-On Engineering Manager" />
     <meta property="profile:first_name" content="Michael" />
     <meta property="profile:last_name" content="Avoyan" />
@@ -37,6 +40,7 @@
       content="20 years of engineering, 10 years of leadership across mobile, frontend and backend. I lead engineering teams and still build the hard parts."
     />
     <meta name="twitter:image" content="https://michaelavoyan.me/assets/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Michael Avoyan — Hands-On Engineering Manager" />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -73,27 +77,45 @@
             "@id": "https://michaelavoyan.me/#person",
             "name": "Michael Avoyan",
             "url": "https://michaelavoyan.me/",
-            "image": "https://michaelavoyan.me/assets/portrait-860.jpg",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://michaelavoyan.me/assets/portrait-860.jpg",
+              "width": 900,
+              "height": 900
+            },
             "jobTitle": "Hands-On Engineering Manager",
             "description": "Hands-on engineering manager with 20 years of engineering and 10 years of leadership across mobile, frontend and backend.",
             "email": "mailto:michael.avoyan@gmail.com",
-            "address": {"@type": "PostalAddress", "addressCountry": "IL"},
-            "worksFor": {"@type": "Organization", "name": "JobJade", "url": "https://jobjade.com"},
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "IL"
+            },
+            "mainEntityOfPage": {
+              "@id": "https://michaelavoyan.me/#page"
+            },
+            "worksFor": {
+              "@id": "https://jobjade.com/#organization"
+            },
             "alumniOf": {
               "@type": "CollegeOrUniversity",
               "name": "Tel-Aviv Jaffa Academic College"
             },
             "knowsAbout": [
               "Engineering management",
+              "AI engineering transformation",
               "AI-assisted software development",
               "Agentic development workflows",
               "Mobile engineering",
+              "Kotlin",
               "Kotlin Multiplatform",
               "Android",
               "iOS",
               "React Native",
               "React",
               "Frontend architecture",
+              "TypeScript",
+              "Node.js",
+              "Cloudflare Workers",
               "SDK design",
               "Software architecture",
               "Clean Architecture",
@@ -109,20 +131,46 @@
             ]
           },
           {
+            "@type": "Organization",
+            "@id": "https://jobjade.com/#organization",
+            "name": "JobJade",
+            "url": "https://jobjade.com",
+            "founder": {
+              "@id": "https://michaelavoyan.me/#person"
+            }
+          },
+          {
             "@type": "ProfilePage",
             "@id": "https://michaelavoyan.me/#page",
             "url": "https://michaelavoyan.me/",
             "name": "Michael Avoyan — Hands-On Engineering Manager",
-            "isPartOf": {"@id": "https://michaelavoyan.me/#website"},
-            "about": {"@id": "https://michaelavoyan.me/#person"},
-            "mainEntity": {"@id": "https://michaelavoyan.me/#person"}
+            "description": "Michael Avoyan is a hands-on engineering manager with 20 years of engineering and 10 years of leadership across mobile, frontend and backend.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://michaelavoyan.me/#website"
+            },
+            "about": {
+              "@id": "https://michaelavoyan.me/#person"
+            },
+            "mainEntity": {
+              "@id": "https://michaelavoyan.me/#person"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://michaelavoyan.me/assets/og-image.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "WebSite",
             "@id": "https://michaelavoyan.me/#website",
             "url": "https://michaelavoyan.me/",
             "name": "Michael Avoyan",
-            "inLanguage": "en"
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://michaelavoyan.me/#person"
+            }
           }
         ]
       }

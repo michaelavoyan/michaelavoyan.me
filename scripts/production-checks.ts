@@ -91,11 +91,19 @@ export function htmlProblems(html: string): string[] {
   if (!html.includes(title)) problems.push('title');
   if (!html.includes('<link rel="canonical" href="https://michaelavoyan.me/"'))
     problems.push('canonical');
+  if (!/<meta\s+name="description"\s+content="[^"]{40,}"/.test(html)) {
+    problems.push('description');
+  }
+  if (!/<meta\s+name="robots"\s+content="index, follow/.test(html)) {
+    problems.push('robots meta');
+  }
+  if (!html.includes('property="og:title"')) problems.push('og title');
   if (
     !html.includes('property="og:image" content="https://michaelavoyan.me/assets/og-image.jpg"')
   ) {
     problems.push('og image');
   }
+  if (!html.includes('name="twitter:card"')) problems.push('twitter card');
   const h1Count = (html.match(/<h1[\s>]/g) ?? []).length;
   if (h1Count !== 1) problems.push(`h1 count ${String(h1Count)}`);
   for (const id of ['experience', 'expertise', 'work', 'writing', 'about', 'contact']) {
@@ -104,7 +112,40 @@ export function htmlProblems(html: string): string[] {
   if (!/class="skip-link"[^>]*href="#main"|href="#main"[^>]*class="skip-link"/.test(html)) {
     problems.push('skip link');
   }
-  if (!/"@type"\s*:\s*"Person"/.test(html)) problems.push('JSON-LD Person');
+  const ldScripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((match) => match[1])
+    .filter((value): value is string => value !== undefined);
+  if (ldScripts.length === 0) {
+    problems.push('JSON-LD script');
+  } else {
+    const types = new Set<string>();
+    let parsed = true;
+    const collectTypes = (value: unknown): void => {
+      if (Array.isArray(value)) {
+        for (const item of value) collectTypes(item);
+        return;
+      }
+      if (typeof value !== 'object' || value === null) return;
+      const node = value as {'@type'?: unknown; '@graph'?: unknown};
+      const type = node['@type'];
+      if (typeof type === 'string') types.add(type);
+      if (Array.isArray(type)) {
+        for (const item of type) if (typeof item === 'string') types.add(item);
+      }
+      if (node['@graph'] !== undefined) collectTypes(node['@graph']);
+    };
+    for (const script of ldScripts) {
+      try {
+        collectTypes(JSON.parse(script));
+      } catch {
+        parsed = false;
+      }
+    }
+    if (!parsed) problems.push('JSON-LD JSON');
+    for (const type of ['Person', 'Organization', 'ProfilePage', 'WebSite']) {
+      if (!types.has(type)) problems.push(`JSON-LD ${type}`);
+    }
+  }
   const rootMarker = '<div id="root">';
   const rootStart = html.indexOf(rootMarker);
   const afterRoot = rootStart >= 0 ? html.slice(rootStart + rootMarker.length) : '';

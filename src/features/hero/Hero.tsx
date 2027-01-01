@@ -63,8 +63,8 @@ export function Hero() {
               <img
                 src="/assets/portrait-860.jpg"
                 alt="Michael Avoyan"
-                width="860"
-                height="860"
+                width="900"
+                height="900"
                 fetchPriority="high"
                 decoding="async"
               />
