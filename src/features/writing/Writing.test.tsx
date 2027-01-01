@@ -16,7 +16,7 @@ describe('Writing', () => {
       expect(screen.getByText(post.summary)).toBeInTheDocument();
     }
 
-    const dates = screen.getAllByText(/2026$/);
+    const dates = screen.getAllByText(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$/);
     expect(dates).toHaveLength(POSTS.length);
     for (const [index, post] of POSTS.entries()) {
       expect(dates[index]).toHaveAttribute('datetime', post.datetime);
