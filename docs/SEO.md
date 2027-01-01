@@ -13,7 +13,7 @@ Search and social discovery are implemented in the static HTML and checked in pr
   type, dimensions and alt) and Twitter `summary_large_image` with image alt.
 - **Structured data**: JSON-LD `@graph` with `Person` (role, email, location, employer,
   education, skills, languages, `sameAs` profiles), `Organization` (JobJade), `ProfilePage`
-  and `WebSite`; validated by `htmlProblems` in production checks.
+  and `WebSite`; `htmlProblems` parses the JSON-LD and checks all four types are present.
 - **Sitemap**: `public/sitemap.xml` lists the homepage with `lastmod` and the Open Graph image
   (`image:image`). Update `lastmod` when visible content changes.
 - **404**: `public/404.html` is `noindex`; the home page is the only indexed URL.
@@ -23,8 +23,8 @@ Search and social discovery are implemented in the static HTML and checked in pr
   `google-site-verification` meta tag in `index.html`.
 - **Guards**: `scripts/production-checks.ts` (`htmlProblems`) fails `npm run test:production`
   when title, canonical, description, robots meta, OG title/image, Twitter card, `h1`, section
-  ids, skip link, `Person`/`Organization`/`ProfilePage`/`WebSite` JSON-LD or the prerendered root
-  are missing. `tests/production-checks.test.ts` covers each failure.
+  ids, skip link, `Person`/`Organization`/`ProfilePage`/`WebSite` JSON-LD, valid JSON-LD JSON or
+  the prerendered root are missing. `tests/production-checks.test.ts` covers each failure.
 
 ## After content changes
 

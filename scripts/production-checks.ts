@@ -112,9 +112,33 @@ export function htmlProblems(html: string): string[] {
   if (!/class="skip-link"[^>]*href="#main"|href="#main"[^>]*class="skip-link"/.test(html)) {
     problems.push('skip link');
   }
-  for (const type of ['Person', 'Organization', 'ProfilePage', 'WebSite']) {
-    if (!new RegExp(`"@type"\\s*:\\s*"${type}"`).test(html)) {
-      problems.push(`JSON-LD ${type}`);
+  const ldScripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((match) => match[1])
+    .filter((value): value is string => value !== undefined);
+  if (ldScripts.length === 0) {
+    problems.push('JSON-LD script');
+  } else {
+    const types = new Set<string>();
+    let parsed = true;
+    for (const script of ldScripts) {
+      try {
+        const data: unknown = JSON.parse(script);
+        const graph = (data as {'@graph'?: unknown})['@graph'];
+        const nodes = Array.isArray(graph) ? graph : [data];
+        for (const node of nodes) {
+          const type = (node as {'@type'?: unknown})['@type'];
+          if (typeof type === 'string') types.add(type);
+          if (Array.isArray(type)) {
+            for (const item of type) if (typeof item === 'string') types.add(item);
+          }
+        }
+      } catch {
+        parsed = false;
+      }
+    }
+    if (!parsed) problems.push('JSON-LD JSON');
+    for (const type of ['Person', 'Organization', 'ProfilePage', 'WebSite']) {
+      if (!types.has(type)) problems.push(`JSON-LD ${type}`);
     }
   }
   const rootMarker = '<div id="root">';

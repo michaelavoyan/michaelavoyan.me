@@ -68,6 +68,20 @@ describe('htmlProblems', () => {
       'JSON-LD WebSite',
     );
     expect(
+      htmlProblems(HEALTHY_HTML.replace('"@type": "Organization"', '"@type": "Thing"')),
+    ).toContain('JSON-LD Organization');
+    expect(
+      htmlProblems(HEALTHY_HTML.replace('"@type": "ProfilePage"', '"@type": "Thing"')),
+    ).toContain('JSON-LD ProfilePage');
+    expect(
+      htmlProblems(
+        HEALTHY_HTML.replace(
+          '<script type="application/ld+json">',
+          '<script type="application/ld+json">{invalid',
+        ),
+      ),
+    ).toContain('JSON-LD JSON');
+    expect(
       htmlProblems(HEALTHY_HTML.replace(/<div id="root">[\s\S]*?<\/div>/, '<div id="root"></div>')),
     ).toContain('prerendered root');
   });
