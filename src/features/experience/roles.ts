@@ -30,7 +30,7 @@ export const FEATURED_ROLES: readonly Role[] = [
     title: 'Head of Client-Side Engineering',
     company: 'Velocity Career Labs',
     companyUrl: 'https://velocitycareerlabs.com',
-    body: 'Led a multidisciplinary team of 5 engineers across mobile, frontend and backend while staying hands-on on architecture and cross-platform development for products serving hundreds of thousands of users. Drove AI adoption across the software development lifecycle, established Clean Architecture, SOLID and TDD practices, and delivered the Velocity Career Wallet (iOS and Android), VerifyMyCreds.com and the Velocity Network Registrar on Kotlin Multiplatform, native and React Native.',
+    body: 'Led a multidisciplinary team of 5 engineers across mobile, frontend and backend while staying hands-on on the architecture and development of cross-platform SDKs and production-grade systems using Kotlin Multiplatform, Android, iOS, React Native and Node.js — all SDKs were submitted for inclusion in the Linux Foundation — serving hundreds of thousands of users. Drove AI adoption across the software development lifecycle, established Clean Architecture, SOLID and TDD practices, and delivered the Velocity Career Wallet (iOS and Android), VerifyMyCreds.com and the Velocity Network Registrar.',
   },
   {
     id: 'redspace',

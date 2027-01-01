@@ -35,7 +35,7 @@ export const PROJECTS: readonly Project[] = [
     meta: 'Open source',
     href: 'https://github.com/velocitycareerlabs/WalletSdkKmp',
     summary:
-      'The SDK layer behind a verifiable-credential wallet: a shared Kotlin Multiplatform core with native Android and iOS surfaces, plus React Native and Node.js bindings for product teams that could not adopt native SDKs directly. The Node.js SDK is open source under the Linux Foundation Decentralized Trust (LFDT).',
+      'The SDK layer behind a verifiable-credential wallet: a shared Kotlin Multiplatform core with native Android and iOS surfaces, plus React Native and Node.js bindings for product teams that could not adopt native SDKs directly. All SDKs were submitted for inclusion in the Linux Foundation; the Node.js SDK is open source under the Linux Foundation Decentralized Trust (LFDT).',
     stack: 'Kotlin Multiplatform, Android, iOS, React.js, Node.js, Fastify, Linux Foundation',
     links: [
       {

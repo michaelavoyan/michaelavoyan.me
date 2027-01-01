@@ -1,7 +1,7 @@
 // The resume URL is versioned with the first 8 hex chars of the PDF's sha256 so a
 // replaced CV gets a new URL and bypasses the default Pages browser cache.
 // tests/cv-sync.test.ts enforces the match.
-export const CV_VERSION = '1a1d52ab';
+export const CV_VERSION = '42a7e8a0';
 
 export const SITE = {
   email: 'michael.avoyan@gmail.com',
