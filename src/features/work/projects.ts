@@ -118,8 +118,8 @@ export const PROJECTS: readonly Project[] = [
     meta: 'Google Play',
     href: 'https://play.google.com/store/apps/details?id=com.ma.appspot',
     summary:
-      'An Android app manager and launcher: shows every installed app with fast search and one-tap launch, rates each app Safe, Low, Medium or High risk from its permission combinations, and includes APK extraction, sharing and post-uninstall cleanup.',
-    stack: 'Android',
+      'Shows every installed app with fast search and one-tap launch, and scores each app Safe, Low, Medium or High risk from its permission combinations. Includes APK extraction and sharing, multi-select uninstall, root uninstall of preloaded apps and post-uninstall cleanup.',
+    stack: 'Android, Google Play',
     links: [
       {
         label: 'Google Play',
