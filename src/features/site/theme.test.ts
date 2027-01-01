@@ -12,6 +12,7 @@ import {
 } from './theme';
 
 afterEach(() => {
+  vi.restoreAllMocks();
   applyTheme('system');
   localStorage.clear();
   delete document.documentElement.dataset.theme;
