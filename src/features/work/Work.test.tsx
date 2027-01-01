@@ -99,7 +99,7 @@ describe('Work', () => {
     );
   });
 
-  it('lists selected work in CV order with linked and plain titles', () => {
+  it('lists all eight projects with linked and plain titles', () => {
     render(<Work />);
     const titles = screen
       .getAllByRole('heading', {level: 3})
@@ -116,11 +116,8 @@ describe('Work', () => {
     ]);
     expect(screen.queryByText('ImageLoader')).not.toBeInTheDocument();
     expect(screen.getByRole('link', {name: 'JobJade'})).toBeInTheDocument();
-    expect(
-      screen.queryByRole('link', {name: 'REDspace Video Playback SDKs'}),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole('link', {name: 'ZedMobile BREW Applications'}),
-    ).not.toBeInTheDocument();
+    for (const project of PROJECTS.filter((item) => item.href === undefined)) {
+      expect(screen.queryByRole('link', {name: project.title})).not.toBeInTheDocument();
+    }
   });
 });
