@@ -55,7 +55,7 @@ export const PROJECTS: readonly Project[] = [
         href: 'https://github.com/velocitycareerlabs/vcl-react-native',
       },
       {
-        label: 'Node.js SDK (Linux Foundation)',
+        label: 'Node.js SDK',
         href: 'https://github.com/LFDT-Verii/core/tree/main/packages/vnf-wallet-sdk-nodejs',
       },
       {
