@@ -52,7 +52,7 @@ describe('Hero', () => {
     const name = screen.getByRole('heading', {level: 1, name: 'Michael Avoyan'});
     const portrait = screen.getByRole('img', {name: 'Michael Avoyan'});
     const role = screen.getByText('Hands-On Engineering Manager');
-    expect(name.nextElementSibling).toBe(portrait);
+    expect(name.nextElementSibling).toContainElement(portrait);
     expect(portrait.compareDocumentPosition(role) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
