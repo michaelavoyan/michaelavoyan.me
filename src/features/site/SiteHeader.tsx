@@ -1,6 +1,7 @@
 import {ButtonLink} from '../../components/ButtonLink';
 import {cx} from '../../components/cx';
 import {NAV_ITEMS} from '../../shared/site';
+import {ThemeToggle} from './ThemeToggle';
 import layout from '../../styles/layout.module.css';
 import styles from './SiteHeader.module.css';
 
@@ -21,9 +22,12 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <ButtonLink href="#contact" size="sm">
-          Contact
-        </ButtonLink>
+        <div className={styles.controls}>
+          <ThemeToggle />
+          <ButtonLink href="#contact" size="sm">
+            Contact
+          </ButtonLink>
+        </div>
       </div>
     </header>
   );

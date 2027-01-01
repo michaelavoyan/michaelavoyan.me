@@ -42,8 +42,8 @@
 }
 
 .post h3 a:hover {
-  color: var(--color-navy);
-  text-decoration-color: var(--color-navy);
+  color: var(--color-link);
+  text-decoration-color: var(--color-link);
 }
 
 .summary {
@@ -55,7 +55,7 @@
 .moreLink {
   display: inline-block;
   margin-top: var(--space-6);
-  color: var(--color-navy);
+  color: var(--color-link);
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration-thickness: 1.5px;

@@ -54,7 +54,7 @@
   width: 8px;
   height: 2px;
   border-radius: 1px;
-  background: var(--color-navy);
+  background: var(--color-link);
 }
 
 .toolkit {
