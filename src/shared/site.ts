@@ -13,6 +13,8 @@ export const SITE = {
     linkedin: 'https://www.linkedin.com/in/michael-avoyan/',
     medium: 'https://medium.com/@michael.avoyan',
     certifications: 'https://www.linkedin.com/in/michael-avoyan/details/certifications/',
+    recommendations:
+      'https://www.linkedin.com/in/michael-avoyan/details/recommendations/?detailScreenTabIndex=0',
   },
 } as const;
 

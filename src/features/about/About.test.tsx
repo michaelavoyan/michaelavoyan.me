@@ -28,5 +28,11 @@ describe('About', () => {
       'https://www.linkedin.com/in/michael-avoyan/details/certifications/',
     );
     expect(certs).toHaveAttribute('rel', 'noopener noreferrer');
+    const recommendations = screen.getByRole('link', {name: 'See recommendations on LinkedIn'});
+    expect(recommendations).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/michael-avoyan/details/recommendations/?detailScreenTabIndex=0',
+    );
+    expect(recommendations).toHaveAttribute('rel', 'noopener noreferrer');
   });
 });

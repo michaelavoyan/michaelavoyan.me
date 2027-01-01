@@ -10,19 +10,25 @@ function ProjectEntry({project}: {project: Project}) {
     <article className={styles.project}>
       <div className={styles.projectHead}>
         <h3>
-          <ExternalLink href={project.href}>{project.title}</ExternalLink>
+          {project.href === undefined ? (
+            project.title
+          ) : (
+            <ExternalLink href={project.href}>{project.title}</ExternalLink>
+          )}
         </h3>
         <span className={styles.meta}>{project.meta}</span>
       </div>
       <p className={styles.summary}>{project.summary}</p>
       {project.stack !== undefined && <p className={styles.stack}>{project.stack}</p>}
-      <div className={styles.links}>
-        {project.links.map((link) => (
-          <ExternalLink key={link.href} className={styles.pillLink} href={link.href}>
-            {link.label}
-          </ExternalLink>
-        ))}
-      </div>
+      {project.links.length > 0 && (
+        <div className={styles.links}>
+          {project.links.map((link) => (
+            <ExternalLink key={link.href} className={styles.pillLink} href={link.href}>
+              {link.label}
+            </ExternalLink>
+          ))}
+        </div>
+      )}
     </article>
   );
 }

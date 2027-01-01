@@ -99,12 +99,28 @@ describe('Work', () => {
     );
   });
 
-  it('lists selected work in order: JobJade, VCL Infrastructure, Pelephone Applications, AppSpot', () => {
+  it('lists selected work in CV order with linked and plain titles', () => {
     render(<Work />);
     const titles = screen
       .getAllByRole('heading', {level: 3})
       .map((heading) => heading.textContent.trim());
-    expect(titles).toEqual(['JobJade', 'VCL Infrastructure', 'Pelephone Applications', 'AppSpot']);
+    expect(titles).toEqual([
+      'JobJade',
+      'VCL Infrastructure',
+      'Pelephone Applications',
+      'AppSpot',
+      'REDspace Video Playback SDKs',
+      'Artimedia Ad Infrastructure',
+      'Exent Android Storefronts',
+      'ZedMobile BREW Applications',
+    ]);
     expect(screen.queryByText('ImageLoader')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', {name: 'JobJade'})).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', {name: 'REDspace Video Playback SDKs'}),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', {name: 'ZedMobile BREW Applications'}),
+    ).not.toBeInTheDocument();
   });
 });
