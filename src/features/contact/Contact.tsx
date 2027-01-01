@@ -17,10 +17,10 @@ export function Contact() {
         </p>
         <div className={styles.actions}>
           <ButtonLink href={`mailto:${SITE.email}`}>{SITE.email}</ButtonLink>
-          <ButtonLink href={SITE.links.linkedin} variant="ghost" newTab>
+          <ButtonLink href={SITE.links.linkedin} newTab>
             LinkedIn
           </ButtonLink>
-          <ButtonLink href={SITE.resume} variant="ghost" newTab>
+          <ButtonLink href={SITE.resume} newTab>
             Download CV (PDF)
           </ButtonLink>
         </div>
