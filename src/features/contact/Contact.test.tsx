@@ -13,6 +13,15 @@ describe('Contact', () => {
       'href',
       'mailto:michael.avoyan@gmail.com',
     );
+    expect(screen.getByRole('link', {name: 'LinkedIn'})).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/michael-avoyan/',
+    );
+    expect(screen.getByRole('link', {name: 'LinkedIn'})).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', {name: 'LinkedIn'})).toHaveAttribute(
+      'rel',
+      'noopener noreferrer',
+    );
     expect(screen.getByRole('link', {name: 'Download CV (PDF)'})).toHaveAttribute(
       'href',
       SITE.resume,
