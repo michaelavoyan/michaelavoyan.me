@@ -4,14 +4,8 @@
 import {readFile, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {
-  inlineScriptHash,
-  inlineStyleHash,
-  inlineStylesheet,
-  inlineThemeScript,
-  stylesheetHref,
-  withCspHash,
-} from './inline-assets.ts';
+import {cspSourceHash} from './csp.ts';
+import {inlineStylesheet, inlineThemeScript, stylesheetHref, withCspHash} from './inline-assets.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
@@ -45,8 +39,8 @@ await writeFile(htmlPath, html);
 await rm(cssPath, {force: true});
 
 let headers = await readFile(headersPath, 'utf8');
-headers = withCspHash(headers, 'script-src', inlineScriptHash(themeScript));
-headers = withCspHash(headers, 'style-src', inlineStyleHash(css));
+headers = withCspHash(headers, 'script-src', cspSourceHash(themeScript));
+headers = withCspHash(headers, 'style-src', cspSourceHash(css));
 await writeFile(headersPath, headers);
 await rm(ssrDir, {recursive: true, force: true});
 console.log(

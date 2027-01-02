@@ -1,20 +1,4 @@
-import {createHash} from 'node:crypto';
-
 export const THEME_SCRIPT_TAG = '<script src="/theme.js"></script>';
-
-function cspSourceHash(content: string): string {
-  return `'sha256-${createHash('sha256').update(content, 'utf8').digest('base64')}'`;
-}
-
-/** CSP source hash for an inline script's exact text content. */
-export function inlineScriptHash(script: string): string {
-  return cspSourceHash(script);
-}
-
-/** CSP source hash for an inline stylesheet's exact text content. */
-export function inlineStyleHash(css: string): string {
-  return cspSourceHash(css);
-}
 
 /** Inline the pre-paint theme script so rendering does not wait for a separate request. */
 export function inlineThemeScript(html: string, script: string): string {

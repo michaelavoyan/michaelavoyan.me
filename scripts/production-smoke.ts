@@ -11,14 +11,13 @@
  * Usage: node scripts/production-smoke.ts [--no-browser]
  */
 import puppeteer from 'puppeteer-core';
+import {inlineStyleBlocks, missingCspHashes} from './csp.ts';
 import {
   CANONICAL_ORIGIN,
   CheckLog,
   cssAssetKind,
   htmlProblems,
-  inlineStyleBlocks,
   listLocalHtmlAssets,
-  missingCspHashes,
   resolveChromePath,
   resolveProductionOrigin,
 } from './production-checks.ts';

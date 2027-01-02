@@ -8,11 +8,11 @@
  * Usage: node scripts/health-check.ts
  * Origin: https://michaelavoyan.me (HEALTH_URL may select the pages.dev host).
  */
+import {missingCspHashes} from './csp.ts';
 import {
   CANONICAL_ORIGIN,
   CheckLog,
   htmlProblems,
-  missingCspHashes,
   resolveProductionOrigin,
 } from './production-checks.ts';
 

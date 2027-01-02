@@ -1,10 +1,9 @@
 // @vitest-environment node
 import {readFileSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
+import {cspSourceHash} from '../scripts/csp.ts';
 import {
   THEME_SCRIPT_TAG,
-  inlineScriptHash,
-  inlineStyleHash,
   inlineStylesheet,
   inlineThemeScript,
   stylesheetHref,
@@ -48,17 +47,10 @@ describe('inlineStylesheet', () => {
   });
 });
 
-describe('inline hashes', () => {
-  it('computes base64 sha256 CSP sources for script and style text', () => {
-    expect(inlineScriptHash('abc')).toBe("'sha256-ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0='");
-    expect(inlineStyleHash('abc')).toBe(inlineScriptHash('abc'));
-  });
-});
-
 describe('withCspHash', () => {
   it('adds each hash to its own directive and is idempotent', () => {
-    const scriptHash = inlineScriptHash(themeScript);
-    const styleHash = inlineStyleHash('body{margin:0}');
+    const scriptHash = cspSourceHash(themeScript);
+    const styleHash = cspSourceHash('body{margin:0}');
     const script = withCspHash(headers, 'script-src', scriptHash);
     expect(script).toContain(
       `script-src 'self' https://static.cloudflareinsights.com ${scriptHash};`,

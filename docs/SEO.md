@@ -10,7 +10,7 @@ Search and social discovery are implemented in the static HTML and checked in pr
 - **Indexing**: `meta robots` `index, follow, max-image-preview:large, max-snippet:-1`;
   `robots.txt` allows all crawlers (including AI crawlers) and points to `/sitemap.xml`.
 - **Social cards**: Open Graph (`profile`, locale, title, description, URL, 1200x630 image with
-  type, dimensions and alt) and Twitter `summary_large_image` with image alt.
+  type, dimensions, alt and `secure_url`) and Twitter `summary_large_image` with image alt.
 - **Structured data**: JSON-LD `@graph` with `Person` (role, bare email, location, employer,
   education, skills, languages, `sameAs` profiles), `Organization` (JobJade), `ProfilePage`
   (description, ISO 8601 `dateModified` with timezone, `keywords`, `hasPart` pointing to a
@@ -33,13 +33,15 @@ Search and social discovery are implemented in the static HTML and checked in pr
 - **Verification**: Google Search Console URL-prefix property verified with the
   `google-site-verification` meta tag in `index.html`.
 - **Guards**: `scripts/production-checks.ts` (`htmlProblems`) fails `npm run test:production`
-  when title, canonical, description, robots meta, OG title/image, Twitter card, `h1`, section
-  ids, skip link, the JSON-LD script, any of the `Person`/`Organization`/`ProfilePage`/`WebSite`
-  types, valid JSON-LD or the prerendered root are missing. The production health and smoke
-  checks also fail when the CSP header lacks the hash for an inline script or style block.
-  `tests/production-checks.test.ts` covers each failure category (including missing script and
-  invalid JSON), and `tests/inline-assets.test.ts` covers stylesheet/theme inlining and CSP
-  hashes.
+  when title, canonical, description, robots meta, OG title/image/`secure_url`, Twitter card,
+  `h1`, section ids, skip link, the JSON-LD script, any of the
+  `Person`/`Organization`/`ProfilePage`/`WebSite`/`WebPageElement` types, valid JSON-LD or the
+  prerendered root are missing. The production health and smoke checks also fail when the CSP
+  header lacks the hash for an inline executable script or style block, including attributed
+  tags (data blocks and external scripts are ignored). `tests/production-checks.test.ts` covers
+  each failure category (including missing script and invalid JSON), `tests/csp.test.ts` covers
+  inline extraction and CSP hash matching, and `tests/inline-assets.test.ts` covers
+  stylesheet/theme inlining and CSP header updates.
 
 ## After content changes
 
