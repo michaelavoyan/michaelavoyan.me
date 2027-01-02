@@ -27,7 +27,9 @@ describe('SEO structure', () => {
     expect(description.length).toBeLessThanOrEqual(160);
     const profile = jsonLdGraph().find((node) => node['@type'] === 'ProfilePage');
     expect(profile?.description).toBe(description);
-    expect(profile?.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(profile?.dateModified).toMatch(
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$/,
+    );
     expect(Array.isArray(profile?.keywords)).toBe(true);
   });
 
@@ -48,6 +50,7 @@ describe('SEO structure', () => {
       expect(article.headline).toBe(post.title);
       expect(article.url).toBe(post.href);
       expect(article.datePublished).toBe(post.datetime);
+      expect(post.datetime).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$/);
     }
   });
 

@@ -13,8 +13,9 @@ Search and social discovery are implemented in the static HTML and checked in pr
   type, dimensions and alt) and Twitter `summary_large_image` with image alt.
 - **Structured data**: JSON-LD `@graph` with `Person` (role, email, location, employer,
   education, skills, languages, `sameAs` profiles), `Organization` (JobJade), `ProfilePage`
-  (description, `dateModified`, `keywords`, `hasPart`), `WebSite`, and an `ItemList` of the 10
-  Medium `Article` entries (headline, URL, `datePublished`, author link); `htmlProblems` parses
+  (description, ISO 8601 `dateModified` with timezone, `keywords`, `hasPart`), `WebSite`, and an
+  `ItemList` of the 10 Medium `Article` entries (headline, URL, ISO 8601 `datePublished`, author
+  link); `htmlProblems` parses
   the JSON-LD and checks the core types are present, and `tests/seo-structure.test.ts` keeps the
   article list in sync with `src/features/writing/posts.ts`.
 - **Sitemap**: `public/sitemap.xml` lists the homepage with `lastmod` and the Open Graph image
