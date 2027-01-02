@@ -8,7 +8,7 @@ describe('SiteFooter', () => {
     render(<SiteFooter />);
 
     const footer = screen.getByRole('contentinfo');
-    expect(footer).toHaveTextContent('© 2026 Michael Avoyan');
+    expect(footer).toHaveTextContent('© 2027 Michael Avoyan');
 
     for (const link of FOOTER_LINKS) {
       expect(screen.getByRole('link', {name: link.label})).toHaveAttribute('href', link.href);

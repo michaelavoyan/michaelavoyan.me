@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className={cx(layout.wrap, styles.inner)}>
         <a className={styles.brand} href="#top">
           <img src="/assets/logo-white.png" alt="" width="30" height="21" />
-          <span>© 2026 Michael Avoyan</span>
+          <span>© 2027 Michael Avoyan</span>
         </a>
         <ul className={styles.links}>
           {FOOTER_LINKS.map((link) => (

@@ -30,6 +30,11 @@ export const FACTS: readonly Fact[] = [
     description: 'Legal assistant at Yedid, a civic and social organization',
   },
   {
+    term: 'Phone',
+    description: SITE.phone,
+    link: {href: SITE.phoneHref, label: SITE.phone},
+  },
+  {
     term: 'Certifications',
     description: 'Full certification list on LinkedIn',
     link: {

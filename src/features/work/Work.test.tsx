@@ -27,7 +27,7 @@ describe('Work', () => {
     }
     expect(screen.getByRole('link', {name: 'Visit jobjade.com'})).toHaveAttribute(
       'href',
-      'https://jobjade.com',
+      'https://jobjade.com/',
     );
     expect(screen.getByRole('link', {name: 'Google Play'})).toHaveAttribute(
       'href',

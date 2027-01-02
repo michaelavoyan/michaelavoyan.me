@@ -18,7 +18,7 @@ export function About() {
         <div className={layout.body}>
           <div className={styles.prose}>
             <p>
-              <strong>Hands-on engineering leadership.</strong> I combine technical expertise,
+              <strong>Software engineering leadership.</strong> I combine technical expertise,
               strategic thinking and people leadership to drive business growth through AI and
               engineering excellence — 20 years of engineering and 10 years of leadership across
               mobile, frontend and backend. Today I run JobJade, the local-first AI job-search

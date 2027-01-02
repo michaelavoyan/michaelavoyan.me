@@ -11,9 +11,9 @@ import {
 } from '../scripts/production-checks.ts';
 
 const HEALTHY_HTML = `<!doctype html><html><head>
-<title>Michael Avoyan — Hands-On Engineering Manager</title>
+<title>Michael Avoyan — Software Engineering Leader</title>
 <link rel="canonical" href="https://michaelavoyan.me/" />
-<meta name="description" content="Michael Avoyan is a hands-on engineering manager with 20 years of engineering and 10 years of leadership." />
+<meta name="description" content="Michael Avoyan is a software engineering leader with 20 years of engineering and 10 years of leadership." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta property="og:title" content="Michael Avoyan" />
 <meta property="og:image" content="https://michaelavoyan.me/assets/og-image.jpg" />

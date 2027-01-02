@@ -24,7 +24,7 @@ describe('App', () => {
       expect(screen.getByRole('heading', {level: 2, name})).toBeInTheDocument();
     }
 
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('© 2026 Michael Avoyan');
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('© 2027 Michael Avoyan');
   });
 
   it('opens every external http(s) link in a new tab with safe rel attributes', () => {

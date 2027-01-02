@@ -9,14 +9,14 @@ describe('Hero', () => {
 
     const heading = screen.getByRole('heading', {level: 1, name: 'Michael Avoyan'});
     expect(heading).toBeInTheDocument();
-    expect(screen.getByText('Hands-On Engineering Manager')).toBeInTheDocument();
+    expect(screen.getByText('Software Engineering Leader')).toBeInTheDocument();
     expect(screen.getByText('AI-assisted Engineering')).toBeInTheDocument();
     expect(
       screen.getByText('I lead engineering teams and still build the hard parts.'),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Based in Israel, open to hands-on engineering management and platform leadership roles',
+        'Based in Israel, open to software engineering leadership and platform leadership roles',
       ),
     ).toBeInTheDocument();
     expect(screen.getByText('Previously:')).toBeInTheDocument();
@@ -36,7 +36,7 @@ describe('Hero', () => {
     expect(cv).toHaveAttribute('rel', 'noopener noreferrer');
 
     const jobJade = screen.getByRole('link', {name: 'JobJade'});
-    expect(jobJade).toHaveAttribute('href', 'https://jobjade.com');
+    expect(jobJade).toHaveAttribute('href', 'https://jobjade.com/');
   });
 
   it('shows the portrait with meaningful alt text', () => {
@@ -51,7 +51,7 @@ describe('Hero', () => {
     render(<Hero />);
     const name = screen.getByRole('heading', {level: 1, name: 'Michael Avoyan'});
     const portrait = screen.getByRole('img', {name: 'Michael Avoyan'});
-    const role = screen.getByText('Hands-On Engineering Manager');
+    const role = screen.getByText('Software Engineering Leader');
     expect(name.nextElementSibling).toContainElement(portrait);
     expect(portrait.compareDocumentPosition(role) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });

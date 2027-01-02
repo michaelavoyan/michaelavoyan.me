@@ -12,7 +12,7 @@ export function Contact() {
           <span className={styles.dot}>.</span>
         </h2>
         <p>
-          I am open to hands-on engineering management and platform leadership roles. Email is the
+          I am open to software engineering leadership and platform leadership roles. Email is the
           fastest way to reach me.
         </p>
         <div className={styles.actions}>

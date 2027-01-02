@@ -36,7 +36,7 @@ export function Hero() {
 
           <div className={styles.lead}>
             <p className={styles.role}>
-              Hands-On Engineering Manager
+              Software Engineering Leader
               <span className={styles.roleSep} aria-hidden="true">
                 ·
               </span>
@@ -62,12 +62,12 @@ export function Hero() {
 
             <p className={styles.status}>
               <span className={styles.statusDot} aria-hidden="true" />
-              Based in Israel, open to hands-on engineering management and platform leadership roles
+              Based in Israel, open to software engineering leadership and platform leadership roles
             </p>
 
             <p className={styles.trust}>
               <span className={styles.trustLabel}>Previously:</span> Cardo Systems, Velocity Career
-              Labs, REDspace, Pelephone
+              Labs, REDspace, Pelephone Ltd
             </p>
           </div>
         </div>
