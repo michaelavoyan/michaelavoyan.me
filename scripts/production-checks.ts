@@ -2,6 +2,8 @@
  * Pure helpers shared by the read-only production checks and their tests.
  * No network or DOM access here.
  */
+import {createHash} from 'node:crypto';
+
 export type ProductionOrigin = 'https://michaelavoyan.me' | 'https://michaelavoyan-me.pages.dev';
 
 export const CANONICAL_ORIGIN: ProductionOrigin = 'https://michaelavoyan.me';
@@ -153,6 +155,53 @@ export function htmlProblems(html: string): string[] {
     problems.push('prerendered root');
   }
   return problems;
+}
+
+function cspSourceHash(content: string): string {
+  return `'sha256-${createHash('sha256').update(content, 'utf8').digest('base64')}'`;
+}
+
+/** Inline executable script blocks (no attributes) from the HTML. */
+export function inlineScriptBlocks(html: string): string[] {
+  return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map((match) => match[1])
+    .filter((script): script is string => script !== undefined && script.trim() !== '');
+}
+
+/** Inline style blocks from the HTML. */
+export function inlineStyleBlocks(html: string): string[] {
+  return [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)]
+    .map((match) => match[1])
+    .filter((css): css is string => css !== undefined && css.trim() !== '');
+}
+
+/** CSP source hashes required by inline executable script blocks. */
+export function inlineScriptCspHashes(html: string): string[] {
+  return [...new Set(inlineScriptBlocks(html).map(cspSourceHash))];
+}
+
+/** CSP source hashes required by inline style blocks. */
+export function inlineStyleCspHashes(html: string): string[] {
+  return [...new Set(inlineStyleBlocks(html).map(cspSourceHash))];
+}
+
+function cspDirectiveTokens(csp: string, directive: string): string[] {
+  const match = new RegExp(`(?:^|;)\\s*${directive}\\s+([^;]*)`).exec(csp);
+  return match?.[1]?.trim().split(/\s+/) ?? [];
+}
+
+/** Inline script and style hashes that the CSP header does not allow in their directive. */
+export function missingCspHashes(html: string, csp: string): string[] {
+  const missing: string[] = [];
+  const scriptTokens = cspDirectiveTokens(csp, 'script-src');
+  for (const hash of inlineScriptCspHashes(html)) {
+    if (!scriptTokens.includes(hash)) missing.push(hash);
+  }
+  const styleTokens = cspDirectiveTokens(csp, 'style-src');
+  for (const hash of inlineStyleCspHashes(html)) {
+    if (!styleTokens.includes(hash)) missing.push(hash);
+  }
+  return missing;
 }
 
 export type CssAssetKind = 'font' | 'image' | 'other';

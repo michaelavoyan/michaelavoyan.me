@@ -4,7 +4,11 @@ import {
   CheckLog,
   cssAssetKind,
   htmlProblems,
+  inlineScriptCspHashes,
+  inlineStyleBlocks,
+  inlineStyleCspHashes,
   listLocalHtmlAssets,
+  missingCspHashes,
   PAGES_ORIGIN,
   resolveChromePath,
   resolveProductionOrigin,
@@ -89,6 +93,29 @@ describe('htmlProblems', () => {
     expect(
       htmlProblems(HEALTHY_HTML.replace(/<div id="root">[\s\S]*?<\/div>/, '<div id="root"></div>')),
     ).toContain('prerendered root');
+  });
+});
+
+describe('inline script CSP hashes', () => {
+  const hash = "'sha256-ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0='";
+
+  it('hashes inline executable scripts and ignores data blocks and empty scripts', () => {
+    expect(
+      inlineScriptCspHashes(
+        '<script>abc</script><script type="application/ld+json">{"@type":"Thing"}</script><script></script>',
+      ),
+    ).toEqual([hash]);
+  });
+
+  it('hashes inline style blocks and reports hashes missing from their CSP directive', () => {
+    const html = '<script>abc</script><style>abc</style>';
+    expect(inlineStyleBlocks(html)).toEqual(['abc']);
+    expect(inlineStyleCspHashes(html)).toEqual([hash]);
+    expect(missingCspHashes(html, "script-src 'self'")).toEqual([hash, hash]);
+    expect(missingCspHashes(html, `script-src 'self' ${hash}; style-src 'self'`)).toEqual([hash]);
+    expect(missingCspHashes(html, `script-src 'self' ${hash}; style-src 'self' ${hash}`)).toEqual(
+      [],
+    );
   });
 });
 
