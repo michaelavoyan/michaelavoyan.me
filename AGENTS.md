@@ -10,7 +10,9 @@ in this file.
   no `useEffect` hooks; every component is pure and deterministic. The only client state is the
   colour-theme preference (`system`/`light`/`dark`, `src/features/site/theme.ts`), defaulting to
   the system preference via `color-scheme` + `light-dark()` tokens and persisted in localStorage;
-  `/theme.js` applies a stored explicit choice before first paint.
+  `public/theme.js` applies a stored explicit choice before first paint (the build also inlines the
+  stylesheet and this script into the home page with CSP hashes; the 404 page keeps the external
+  files).
 - **Build**: `npm run build` runs `tsc --noEmit`, the client Vite build, the SSR build
   (`src/entry-server.tsx`) and `scripts/prerender.mjs`, which injects the rendered HTML into
   `dist/index.html`. `src/main.tsx` hydrates the prerendered root (and mounts fresh in `vite dev`).
@@ -109,9 +111,9 @@ scripts/                   dev-only tooling: qa, prerender, og render, asset gen
   change.
 - Canonical/OG/JSON-LD, `robots.txt`, `sitemap.xml` and the OG template use `https://michaelavoyan.me/`;
   the self-contained `404.html` links home to `/`. Keep the SEO surfaces in sync (title,
-  description, Open Graph/Twitter, JSON-LD Person/Organization/ProfilePage/WebSite, sitemap
-  `lastmod` + image entry) and extend `htmlProblems` when adding a new required SEO tag; details
-  in [`docs/SEO.md`](./docs/SEO.md).
+  description, Open Graph/Twitter, JSON-LD Person/Organization/ProfilePage/WebSite/WebPageElement,
+  sitemap `lastmod` + image entries) and extend `htmlProblems` when adding a new required SEO tag;
+  details in [`docs/SEO.md`](./docs/SEO.md).
 
 ## Testing and tooling
 

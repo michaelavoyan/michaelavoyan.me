@@ -103,6 +103,13 @@ export function htmlProblems(html: string): string[] {
   ) {
     problems.push('og image');
   }
+  if (
+    !html.includes(
+      'property="og:image:secure_url" content="https://michaelavoyan.me/assets/og-image.jpg"',
+    )
+  ) {
+    problems.push('og image secure url');
+  }
   if (!html.includes('name="twitter:card"')) problems.push('twitter card');
   const h1Count = (html.match(/<h1[\s>]/g) ?? []).length;
   if (h1Count !== 1) problems.push(`h1 count ${String(h1Count)}`);
@@ -142,7 +149,7 @@ export function htmlProblems(html: string): string[] {
       }
     }
     if (!parsed) problems.push('JSON-LD JSON');
-    for (const type of ['Person', 'Organization', 'ProfilePage', 'WebSite']) {
+    for (const type of ['Person', 'Organization', 'ProfilePage', 'WebSite', 'WebPageElement']) {
       if (!types.has(type)) problems.push(`JSON-LD ${type}`);
     }
   }

@@ -2,10 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://michaelavoyan.me/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-02T00:00:00+00:00</lastmod>
     <image:image>
       <image:loc>https://michaelavoyan.me/assets/og-image.jpg</image:loc>
       <image:title>Michael Avoyan — Software Engineering Leader</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://michaelavoyan.me/assets/portrait-860.jpg</image:loc>
+      <image:title>Michael Avoyan portrait</image:title>
     </image:image>
   </url>
 </urlset>

@@ -11,6 +11,7 @@
  * Usage: node scripts/production-smoke.ts [--no-browser]
  */
 import puppeteer from 'puppeteer-core';
+import {inlineStyleBlocks, missingCspHashes} from './csp.ts';
 import {
   CANONICAL_ORIGIN,
   CheckLog,
@@ -70,6 +71,8 @@ await check('root', async () => {
   expect(headerFailures.length === 0, `missing headers: ${headerFailures.join(', ')}`);
   const problems = htmlProblems(rootHtml);
   expect(problems.length === 0, `html: ${problems.join(', ')}`);
+  const absent = missingCspHashes(rootHtml, res.headers.get('content-security-policy') ?? '');
+  expect(absent.length === 0, `CSP missing inline hashes: ${absent.join(', ')}`);
   expect(!/x-powered-by/i.test([...res.headers.keys()].join(',')), 'x-powered-by present');
   return 'status=200 html=ok headers=ok';
 });
@@ -117,13 +120,16 @@ await check('html assets', async () => {
 });
 
 await check('css assets', async () => {
+  const cssSources = inlineStyleBlocks(rootHtml);
   const cssPaths = listLocalHtmlAssets(rootHtml).filter((path) => path.endsWith('.css'));
-  expect(cssPaths.length >= 1, 'no stylesheet found');
+  expect(cssSources.length + cssPaths.length >= 1, 'no stylesheet found');
+  for (const cssPath of cssPaths) {
+    cssSources.push(await (await get(cssPath)).text());
+  }
   const failures: string[] = [];
   let count = 0;
   let fonts = 0;
-  for (const cssPath of cssPaths) {
-    const css = await (await get(cssPath)).text();
+  for (const css of cssSources) {
     for (const match of css.matchAll(/url\((['"]?)(\/[^'")]+)\1\)/g)) {
       const asset = match[2];
       if (asset === undefined) continue;

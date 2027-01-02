@@ -17,8 +17,9 @@ const HEALTHY_HTML = `<!doctype html><html><head>
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta property="og:title" content="Michael Avoyan" />
 <meta property="og:image" content="https://michaelavoyan.me/assets/og-image.jpg" />
+<meta property="og:image:secure_url" content="https://michaelavoyan.me/assets/og-image.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<script type="application/ld+json">{"@graph": [{"@type": "Person"}, {"@type": "Organization"}, {"@type": "ProfilePage"}, {"@type": "WebSite"}]}</script>
+<script type="application/ld+json">{"@graph": [{"@type": "Person"}, {"@type": "Organization"}, {"@type": "ProfilePage"}, {"@type": "WebSite"}, {"@type": "WebPageElement"}]}</script>
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div id="root"><main id="main"><h1 id="hero-title">Michael Avoyan</h1>
@@ -38,6 +39,9 @@ describe('htmlProblems', () => {
       htmlProblems(HEALTHY_HTML.replace('https://michaelavoyan.me/"', 'https://example.com/"')),
     ).toContain('canonical');
     expect(htmlProblems(HEALTHY_HTML.replace('og-image.jpg', 'other.jpg'))).toContain('og image');
+    expect(
+      htmlProblems(HEALTHY_HTML.replace(/<meta property="og:image:secure_url"[^>]*>/, '')),
+    ).toContain('og image secure url');
     expect(htmlProblems(HEALTHY_HTML.replace(/<meta name="description"[^>]*>/, ''))).toContain(
       'description',
     );
@@ -73,6 +77,9 @@ describe('htmlProblems', () => {
     expect(
       htmlProblems(HEALTHY_HTML.replace('"@type": "ProfilePage"', '"@type": "Thing"')),
     ).toContain('JSON-LD ProfilePage');
+    expect(
+      htmlProblems(HEALTHY_HTML.replace('"@type": "WebPageElement"', '"@type": "Thing"')),
+    ).toContain('JSON-LD WebPageElement');
     expect(
       htmlProblems(
         HEALTHY_HTML.replace(

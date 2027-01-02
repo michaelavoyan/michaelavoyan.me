@@ -6,7 +6,7 @@
     <title>Michael Avoyan — Software Engineering Leader</title>
     <meta
       name="description"
-      content="Software Engineering Leader with 20 years of engineering and 10 years of leadership across mobile, frontend and backend. Founder of JobJade."
+      content="Software Engineering Leader with 20 years in engineering and 10 in leadership. I build AI-assisted mobile, frontend and backend systems. Founder of JobJade."
     />
     <link rel="canonical" href="https://michaelavoyan.me/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -27,6 +27,7 @@
     />
     <meta property="og:url" content="https://michaelavoyan.me/" />
     <meta property="og:image" content="https://michaelavoyan.me/assets/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://michaelavoyan.me/assets/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -64,6 +65,7 @@
       as="image"
       type="image/webp"
       href="/assets/portrait-860.webp"
+      fetchpriority="high"
       imagesrcset="/assets/portrait-520.webp 520w, /assets/portrait-860.webp 860w"
       imagesizes="(max-width: 900px) 280px, 420px"
     />
@@ -85,7 +87,7 @@
             },
             "jobTitle": "Software Engineering Leader",
             "description": "Software Engineering Leader combining technical expertise, strategic thinking and people leadership to drive business growth through AI and engineering excellence.",
-            "email": "mailto:michael.avoyan@gmail.com",
+            "email": "michael.avoyan@gmail.com",
             "address": {
               "@type": "PostalAddress",
               "addressCountry": "IL"
@@ -144,7 +146,7 @@
             "@id": "https://michaelavoyan.me/#page",
             "url": "https://michaelavoyan.me/",
             "name": "Michael Avoyan — Software Engineering Leader",
-            "description": "Software Engineering Leader with 20 years of engineering and 10 years of leadership across mobile, frontend and backend. Founder of JobJade.",
+            "description": "Software Engineering Leader with 20 years in engineering and 10 in leadership. I build AI-assisted mobile, frontend and backend systems. Founder of JobJade.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://michaelavoyan.me/#website"
@@ -192,8 +194,16 @@
             }
           },
           {
-            "@type": "ItemList",
+            "@type": "WebPageElement",
             "@id": "https://michaelavoyan.me/#writing",
+            "name": "Writing",
+            "isPartOf": {
+              "@id": "https://michaelavoyan.me/#page"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://michaelavoyan.me/#writing-list",
             "name": "Medium articles by Michael Avoyan",
             "itemListOrder": "https://schema.org/ItemListOrderDescending",
             "numberOfItems": 10,
@@ -206,6 +216,8 @@
                   "headline": "When AI Makes Code Cheaper, SDK Architecture Matters More",
                   "url": "https://medium.com/@michael.avoyan/when-ai-makes-code-cheaper-sdk-architecture-matters-more-7bcfecb4e5e3",
                   "datePublished": "2026-10-15T11:25:13+00:00",
+                  "description": "AI can write the implementation. It cannot decide what stays stable, what consumers may rely on, or how an abstraction survives change.",
+                  "inLanguage": "en",
                   "author": {
                     "@id": "https://michaelavoyan.me/#person"
                   },
@@ -224,6 +236,8 @@
                   "headline": "Mastering AI Development Loops",
                   "url": "https://medium.com/@michael.avoyan/mastering-ai-development-loops-8639212f635b",
                   "datePublished": "2026-06-29T17:19:40+00:00",
+                  "description": "Why the engineers getting different results treat AI interaction as a process with verifiable artifacts, not a transaction.",
+                  "inLanguage": "en",
                   "author": {
                     "@id": "https://michaelavoyan.me/#person"
                   },
@@ -242,6 +256,8 @@
                   "headline": "Building Scalable Mobile Apps with AI Coding Assistants",
                   "url": "https://medium.com/@michael.avoyan/building-scalable-mobile-apps-with-cursor-ai-de335e9234f0",
                   "datePublished": "2026-02-15T15:51:54+00:00",
+                  "description": "Instruction files, prompt templates, architectural guidance and refactoring workflows for Android and iOS teams.",
+                  "inLanguage": "en",
                   "author": {
                     "@id": "https://michaelavoyan.me/#person"
                   },
@@ -260,6 +276,8 @@
                   "headline": "Mastering Kotlin Ktor for Backend Development",
                   "url": "https://medium.com/@michael.avoyan/mastering-kotlin-ktor-for-backend-development-8c4e5573ee72",
                   "datePublished": "2024-11-03T10:34:41+00:00",
+                  "description": "A practical guide to Ktor, Kotlin’s lightweight framework for asynchronous servers and clients, and how to use it for backend development.",
+                  "inLanguage": "en",
                   "author": {
                     "@id": "https://michaelavoyan.me/#person"
                   },
@@ -278,6 +296,8 @@
                   "headline": "Mastering Fastify",
                   "url": "https://medium.com/@michael.avoyan/mastering-fastify-be9b59892da0",
                   "datePublished": "2024-09-08T18:40:08+00:00",
+                  "description": "A practical look at Fastify, the high-performance Node.js web framework: speed, plugin architecture and building APIs of any size.",
+                  "inLanguage": "en",
                   "author": {
                     "@id": "https://michaelavoyan.me/#person"
                   },
@@ -296,6 +316,8 @@
                   "headline": "Mastering the Role of a Multidisciplinary Software Development Manager",
                   "url": "https://medium.com/@michael.avoyan/mastering-the-role-of-a-multidisciplinary-software-development-manager-a95125c31993",
                   "datePublished": "2024-07-06T15:25:59+00:00",
+                  "description": "What it takes to lead multidisciplinary teams and bring different technologies together into a smooth, consistent product experience.",
+                  "inLanguage": "en",
                   "author": {
                     "@id": "https://michaelavoyan.me/#person"
                   },
@@ -314,6 +336,8 @@
                   "headline": "Mastering Kotlin’s Coroutine Flows",
                   "url": "https://medium.com/@michael.avoyan/mastering-koltins-coroutine-flows-383d55a4857a",
                   "datePublished": "2023-12-29T21:45:11+00:00",
+                  "description": "How Kotlin coroutine flows work and the best practices for working with asynchronous streams.",
+                  "inLanguage": "en",
                   "author": {
                     "@id": "https://michaelavoyan.me/#person"
                   },
@@ -332,6 +356,8 @@
                   "headline": "Mastering JWT with Nimbus JOSE library",
                   "url": "https://medium.com/@michael.avoyan/mastering-jwt-with-nimbus-jose-library-981b98747e36",
                   "datePublished": "2023-12-01T23:51:38+00:00",
+                  "description": "Handling authentication and authorization with JSON Web Tokens using the Nimbus JOSE + JWT library.",
+                  "inLanguage": "en",
                   "author": {
                     "@id": "https://michaelavoyan.me/#person"
                   },
@@ -350,6 +376,8 @@
                   "headline": "Making the First Steps in Learning Kotlin Coroutines",
                   "url": "https://medium.com/@michael.avoyan/making-the-first-steps-in-learning-kotlin-coroutines-653d89034ff8",
                   "datePublished": "2023-11-10T20:53:03+00:00",
+                  "description": "A step-by-step introduction to Kotlin coroutines with practical examples for getting started.",
+                  "inLanguage": "en",
                   "author": {
                     "@id": "https://michaelavoyan.me/#person"
                   },
@@ -368,6 +396,8 @@
                   "headline": "The Most Popular Architectures in Mobile Applications Development",
                   "url": "https://medium.com/@michael.avoyan/the-most-popular-architectures-in-mobile-applications-development-e35e6b8b5c6a",
                   "datePublished": "2023-04-26T19:39:36+00:00",
+                  "description": "How to choose a mobile architecture — MVC, MVVM, MVI, Viper and Clean Architecture — based on team experience, app complexity and long-term goals.",
+                  "inLanguage": "en",
                   "author": {
                     "@id": "https://michaelavoyan.me/#person"
                   },

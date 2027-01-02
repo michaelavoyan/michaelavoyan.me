@@ -8,6 +8,7 @@
  * Usage: node scripts/health-check.ts
  * Origin: https://michaelavoyan.me (HEALTH_URL may select the pages.dev host).
  */
+import {missingCspHashes} from './csp.ts';
 import {
   CANONICAL_ORIGIN,
   CheckLog,
@@ -44,8 +45,11 @@ await check('root', async () => {
   const res = await get('/');
   expect(res.status === 200, `status ${String(res.status)}`);
   expect((res.headers.get('content-type') ?? '').includes('text/html'), 'not html');
-  const problems = htmlProblems(await res.text());
+  const html = await res.text();
+  const problems = htmlProblems(html);
   expect(problems.length === 0, `html: ${problems.join(', ')}`);
+  const absent = missingCspHashes(html, res.headers.get('content-security-policy') ?? '');
+  expect(absent.length === 0, `CSP missing inline hashes: ${absent.join(', ')}`);
   return 'status=200 html=ok';
 });
 
