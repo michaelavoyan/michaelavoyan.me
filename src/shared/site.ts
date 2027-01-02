@@ -5,9 +5,11 @@ export const CV_VERSION = 'e9607cbb';
 
 export const SITE = {
   email: 'michael.avoyan@gmail.com',
+  phone: '+972 545493077',
+  phoneHref: 'tel:+972545493077',
   resume: `/files/michael-avoyan-resume.pdf?v=${CV_VERSION}`,
   links: {
-    jobjade: 'https://jobjade.com',
+    jobjade: 'https://jobjade.com/',
     jobjadeSource: 'https://github.com/michaelavoyan/JobJade',
     github: 'https://github.com/michaelavoyan',
     linkedin: 'https://www.linkedin.com/in/michael-avoyan/',

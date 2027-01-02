@@ -87,7 +87,7 @@ export function listLocalHtmlAssets(html: string): string[] {
 /** Problems in the prerendered HTML contract (empty array = healthy). */
 export function htmlProblems(html: string): string[] {
   const problems: string[] = [];
-  const title = '<title>Michael Avoyan — Hands-On Engineering Manager</title>';
+  const title = '<title>Michael Avoyan — Software Engineering Leader</title>';
   if (!html.includes(title)) problems.push('title');
   if (!html.includes('<link rel="canonical" href="https://michaelavoyan.me/"'))
     problems.push('canonical');

@@ -118,4 +118,4 @@ docs/                      RELEASE, SECRETS, DECISIONS, AGENTIC_FLOW, releases/
 
 ## License
 
-[MIT](./LICENSE) © 2026 Michael Avoyan.
+[MIT](./LICENSE) © 2027 Michael Avoyan.

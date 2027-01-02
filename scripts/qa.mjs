@@ -154,7 +154,11 @@ for (const [label, width, height] of [
   );
   const internal = [
     ...new Set(
-      hrefs.filter((h) => h.startsWith('#') || (!h.startsWith('http') && !h.startsWith('mailto:'))),
+      hrefs.filter(
+        (h) =>
+          h.startsWith('#') ||
+          (!h.startsWith('http') && !h.startsWith('mailto:') && !h.startsWith('tel:')),
+      ),
     ),
   ];
   for (const href of internal) {

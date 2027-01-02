@@ -209,7 +209,7 @@ if (noBrowser) {
         overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
         navSections: document.querySelectorAll('nav a[href^="#"]').length,
       }));
-      expect(state.title === 'Michael Avoyan — Hands-On Engineering Manager', 'title');
+      expect(state.title === 'Michael Avoyan — Software Engineering Leader', 'title');
       expect(state.h1 === 'Michael Avoyan', `h1 "${state.h1}"`);
       expect(state.sections === 6, `sections ${String(state.sections)}`);
       expect(state.navSections === 5, `nav links ${String(state.navSections)}`);

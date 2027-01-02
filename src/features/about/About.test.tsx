@@ -28,6 +28,10 @@ describe('About', () => {
       'https://www.linkedin.com/in/michael-avoyan/details/certifications/',
     );
     expect(certs).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.getByRole('link', {name: '+972 545493077'})).toHaveAttribute(
+      'href',
+      'tel:+972545493077',
+    );
     const recommendations = screen.getByRole('link', {name: 'See recommendations on LinkedIn'});
     expect(recommendations).toHaveAttribute(
       'href',

@@ -40,7 +40,7 @@ describe('Experience', () => {
 
     expect(screen.getByRole('link', {name: 'JobJade'})).toHaveAttribute(
       'href',
-      'https://jobjade.com',
+      'https://jobjade.com/',
     );
     expect(screen.getByRole('link', {name: 'Cardo Systems'})).toHaveAttribute(
       'href',
@@ -54,14 +54,14 @@ describe('Experience', () => {
       'href',
       'https://www.redspace.com',
     );
-    expect(screen.getByRole('link', {name: 'Pelephone'})).toHaveAttribute(
+    expect(screen.getByRole('link', {name: 'Pelephone Ltd'})).toHaveAttribute(
       'href',
       'https://www.pelephone.co.il',
     );
 
     const artimedia = screen.getByRole('heading', {
       level: 3,
-      name: /Software Team Lead, Ad Infrastructure/,
+      name: /Software Team Lead \| Ad Infrastructure/,
     });
     expect(within(artimedia).getByText('Artimedia')).toBeInTheDocument();
     expect(within(artimedia).queryByRole('link')).not.toBeInTheDocument();
@@ -73,7 +73,7 @@ describe('Experience', () => {
     const earlierHeading = screen.getByRole('heading', {level: 3, name: 'Earlier roles'});
     const artimedia = screen.getByRole('heading', {
       level: 3,
-      name: /Software Team Lead, Ad Infrastructure/,
+      name: /Software Team Lead \| Ad Infrastructure/,
     });
     const exent = screen.getByRole('heading', {level: 4, name: /Tech Lead \(Consultant\)/});
     const featured = screen

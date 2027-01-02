@@ -8,7 +8,7 @@ describe('Contact', () => {
     render(<Contact />);
 
     expect(screen.getByRole('heading', {level: 2, name: 'Let’s talk.'})).toBeInTheDocument();
-    expect(screen.getByText(/open to hands-on engineering management/)).toBeInTheDocument();
+    expect(screen.getByText(/open to software engineering leadership/)).toBeInTheDocument();
     expect(screen.getByRole('link', {name: 'michael.avoyan@gmail.com'})).toHaveAttribute(
       'href',
       'mailto:michael.avoyan@gmail.com',
